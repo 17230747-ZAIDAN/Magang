@@ -1,7 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\DocumentController;
@@ -68,45 +70,23 @@ Route::prefix('aspirasi')->name('aspirasi.')->group(function () {
     Route::post('/lacak', [AspirationController::class, 'checkStatus'])->name('checkStatus');
 });
 
-// ========== HALAMAN STATIS (Untuk fase berikutnya) ==========
+// ========== TENTANG / PROFIL LEMBAGA ==========
 Route::prefix('tentang')->name('tentang.')->group(function () {
-    Route::get('/profil', function () {
-        return view('v_tentang.profil');
-    })->name('profil');
-    
-    Route::get('/sejarah', function () {
-        return view('v_tentang.sejarah');
-    })->name('sejarah');
-    
-    Route::get('/alat-kelengkapan', function () {
-        return view('v_tentang.alat-kelengkapan');
-    })->name('alat-kelengkapan');
-    
-    Route::get('/sekretariat-jenderal', function () {
-        return view('v_tentang.sekretariat');
-    })->name('sekretariat');
+    Route::get('/', fn () => redirect()->route('tentang.profil'))->name('index');
+    Route::get('/profil', [AboutController::class, 'profil'])->name('profil');
+    Route::get('/sejarah', [AboutController::class, 'sejarah'])->name('sejarah');
+    Route::get('/alat-kelengkapan', [AboutController::class, 'alatKelengkapan'])->name('alat-kelengkapan');
+    Route::get('/sekretariat-jenderal', [AboutController::class, 'sekretariat'])->name('sekretariat');
 });
 
+// ========== KEGIATAN & FUNGSI DPRD ==========
 Route::prefix('kegiatan')->name('kegiatan.')->group(function () {
-    Route::get('/legislasi', function () {
-        return view('v_kegiatan.legislasi');
-    })->name('legislasi');
-    
-    Route::get('/anggaran', function () {
-        return view('v_kegiatan.anggaran');
-    })->name('anggaran');
-    
-    Route::get('/pengawasan', function () {
-        return view('v_kegiatan.pengawasan');
-    })->name('pengawasan');
-    
-    Route::get('/diplomasi', function () {
-        return view('v_kegiatan.diplomasi');
-    })->name('diplomasi');
-    
-    Route::get('/agenda', function () {
-        return view('v_kegiatan.agenda');
-    })->name('agenda');
+    Route::get('/', fn () => redirect()->route('kegiatan.agenda'))->name('index');
+    Route::get('/legislasi', [KegiatanController::class, 'legislasi'])->name('legislasi');
+    Route::get('/anggaran', [KegiatanController::class, 'anggaran'])->name('anggaran');
+    Route::get('/pengawasan', [KegiatanController::class, 'pengawasan'])->name('pengawasan');
+    Route::get('/diplomasi', [KegiatanController::class, 'diplomasi'])->name('diplomasi');
+    Route::get('/agenda', [KegiatanController::class, 'agenda'])->name('agenda');
 });
 
 Route::prefix('media')->name('media.')->group(function () {

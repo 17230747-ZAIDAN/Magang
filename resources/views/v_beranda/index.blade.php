@@ -13,7 +13,7 @@
             <p class="text-muted">Akses cepat ke informasi dan layanan utama</p>
         </div>
         
-        <div class="grid grid-cols-3">
+        <div class="grid grid-cols-2">
             <!-- Berita -->
             <a href="{{ route('berita.index') }}" class="card" style="text-decoration: none;">
                 <div class="card-body text-center">
@@ -36,16 +36,6 @@
                 </div>
             </a>
             
-            <!-- Aspirasi -->
-            <a href="{{ route('aspirasi.create') }}" class="card" style="text-decoration: none;">
-                <div class="card-body text-center">
-                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3 class="card-title">Aspirasi Masyarakat</h3>
-                    <p class="card-text">Sampaikan pendapat dan aspirasi Anda kepada DPRD Tangerang Selatan</p>
-                </div>
-            </a>
             
             <!-- Dokumen -->
             <a href="{{ route('dokumen.index') }}" class="card" style="text-decoration: none;">
@@ -69,16 +59,6 @@
                 </div>
             </a>
             
-            <!-- Lacak Aspirasi -->
-            <a href="{{ route('aspirasi.track') }}" class="card" style="text-decoration: none;">
-                <div class="card-body text-center">
-                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3 class="card-title">Lacak Aspirasi</h3>
-                    <p class="card-text">Cek status aspirasi yang telah Anda kirimkan</p>
-                </div>
-            </a>
         </div>
     </div>
 </section>
@@ -93,87 +73,25 @@
         </div>
         
         <div style="max-width: 900px; margin: 0 auto;">
-            <div style="position: relative; padding-bottom: 56.25%; background: #000; border-radius: var(--radius-lg); overflow: hidden;">
-                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
-                    <i class="fas fa-play-circle" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.7;"></i>
-                    <p>TV Parlemen akan segera hadir</p>
-                    <a href="{{ route('media.tv') }}" class="btn btn-primary mt-3">Tonton Sekarang</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Tugas dan Fungsi DPR Section -->
-<section class="bg-soft pt-8 pb-8">
-    <div class="container">
-        <div class="text-center mb-6">
-            <h2>Tugas dan Fungsi DPRD Tangerang Selatan</h2>
-            <p class="text-muted">Peran DPRD Tangerang Selatan dalam sistem ketatanegaraan Indonesia</p>
-        </div>
-        
-        <div class="grid grid-cols-4">
-            <!-- Legislasi -->
-            <div class="card">
-                <div class="card-body text-center">
-                    <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;">
-                        <i class="fas fa-file-contract"></i>
+            <div style="position: relative; padding-bottom: 56.25%; background: linear-gradient(135deg, #082a4f 0%, #0b3c6f 60%, #1e6bb8 100%); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg);">
+                <span class="badge badge-live" style="position: absolute; top: 1rem; left: 1rem; z-index: 2;">● LIVE</span>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; width: 90%; max-width: 560px; padding: 1.5rem;">
+                    <i class="fab fa-youtube" style="font-size: 4rem; margin-bottom: 1rem; color: #ff4d4d;" aria-hidden="true"></i>
+                    <h3 style="color: white; font-size: 1.5rem; margin-bottom: 0.5rem;">PROFIL DPRD 2024</h3>
+                    <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 1.5rem;">
+                        Saksikan tayangan profil kelembagaan, rapat paripurna, dan dokumentasi kegiatan DPRD Kota Tangerang Selatan di kanal YouTube resmi TV Parlemen.
+                    </p>
+                    <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="https://www.youtube.com/@dprdtangerangselatan/featured"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-white">
+                            <i class="fas fa-play" style="margin-right: 0.4rem;" aria-hidden="true"></i> Tonton PROFIL DPRD 2024
+                        </a>
+                        <a href="{{ route('media.tv') }}" class="btn btn-outline-white">
+                            Halaman TV Parlemen
+                        </a>
                     </div>
-                    <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Legislasi</h3>
-                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">Pembentukan Undang-Undang</p>
-                    <div style="margin-bottom: 1rem;">
-                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">{{ $statistics['legislasi']['ruu_selesai'] }}</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">RUU Selesai</div>
-                    </div>
-                    <a href="{{ route('kegiatan.legislasi') }}" class="btn btn-sm btn-secondary">Lihat Detail</a>
-                </div>
-            </div>
-            
-            <!-- Anggaran -->
-            <div class="card">
-                <div class="card-body text-center">
-                    <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;">
-                        <i class="fas fa-money-bill-wave"></i>
-                    </div>
-                    <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Anggaran</h3>
-                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">Penetapan APBN</p>
-                    <div style="margin-bottom: 1rem;">
-                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">{{ $statistics['anggaran']['apbn_tahun_ini'] }}</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">APBN 2026</div>
-                    </div>
-                    <a href="{{ route('kegiatan.anggaran') }}" class="btn btn-sm btn-secondary">Lihat Detail</a>
-                </div>
-            </div>
-            
-            <!-- Pengawasan -->
-            <div class="card">
-                <div class="card-body text-center">
-                    <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Pengawasan</h3>
-                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">Mengawasi Pemerintah</p>
-                    <div style="margin-bottom: 1rem;">
-                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">{{ $statistics['pengawasan']['rapat_dengar'] }}</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">Rapat Dengar</div>
-                    </div>
-                    <a href="{{ route('kegiatan.pengawasan') }}" class="btn btn-sm btn-secondary">Lihat Detail</a>
-                </div>
-            </div>
-            
-            <!-- Diplomasi -->
-            <div class="card">
-                <div class="card-body text-center">
-                    <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Diplomasi</h3>
-                    <p class="text-muted" style="font-size: 0.875rem; margin-bottom: 1rem;">Hubungan Internasional</p>
-                    <div style="margin-bottom: 1rem;">
-                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">{{ $statistics['diplomasi']['kunjungan_luar'] }}</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">Kunjungan</div>
-                    </div>
-                    <a href="{{ route('kegiatan.diplomasi') }}" class="btn btn-sm btn-secondary">Lihat Detail</a>
                 </div>
             </div>
         </div>
