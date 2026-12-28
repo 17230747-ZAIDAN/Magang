@@ -44,10 +44,7 @@
                         </div>
                         <div style="min-width: 0;">
                             <div style="font-size: .9rem; font-weight: 700; color: var(--primary);">{{ $leader['nama'] }}</div>
-                            <div style="font-size: .8rem; color: var(--text); font-weight: 500;">{{ $leader['jabatan'] }}</div>
-                            <div style="font-size: .75rem; color: var(--text-muted); margin-top: .15rem;">
-                                NIP. {{ $leader['nip'] }} &middot; {{ $leader['pangkat'] }}
-                            </div>
+                            <div style="font-size: .8rem; color: var(--text-muted);">{{ $leader['jabatan'] }}</div>
                         </div>
                     </div>
                     @endforeach
@@ -103,8 +100,6 @@
                     </div>
                     <div class="org-node-body">
                         <div class="org-node-name">{{ $secretary['nama'] }}</div>
-                        <div class="org-node-meta">NIP. {{ $secretary['nip'] }}</div>
-                        <div class="org-node-rank">{{ $secretary['pangkat'] }}</div>
                     </div>
                 </div>
             </div>
@@ -123,8 +118,6 @@
                         </div>
                         <div class="org-node-body">
                             <div class="org-node-name">{{ $division['nama'] }}</div>
-                            <div class="org-node-meta">NIP. {{ $division['nip'] }}</div>
-                            <div class="org-node-rank">{{ $division['pangkat'] }}</div>
                         </div>
                     </div>
                 </div>
