@@ -207,12 +207,50 @@ class AboutController extends Controller
      */
     public function sekretariat()
     {
+        $secretary = [
+            'jabatan' => 'Sekretaris DPRD',
+            'nama' => 'H. ABDUL AZIZ AM, ST., MT',
+            'nip' => '19700203 199803 1 004',
+            'pangkat' => 'Pembina Utama Muda, IV/c',
+            'icon' => 'fas fa-user-tie',
+        ];
+
         $leaders = [
-            ['Sekretaris DPRD', 'Drs. H. Wahyudin, M.Si.', 'fas fa-user-tie'],
-            ['Kepala Bagian Umum', 'Hj. Dewi Rahmawati, S.E., M.M.', 'fas fa-user'],
-            ['Kepala Bagian Rapat', 'Drs. Bambang Prakoso, M.Si.', 'fas fa-user'],
-            ['Kepala Bagian Humas', 'Ir. Santi Kumalasari, M.T.', 'fas fa-user'],
-            ['Kepala Bagian Hukum', 'Bagas Prayitno, S.H., M.H.', 'fas fa-user'],
+            [
+                'jabatan' => $secretary['jabatan'],
+                'nama' => $secretary['nama'],
+                'nip' => $secretary['nip'],
+                'pangkat' => $secretary['pangkat'],
+                'icon' => $secretary['icon'],
+            ],
+            [
+                'jabatan' => 'Kepala Bagian Umum dan Kepegawaian',
+                'nama' => 'MUHAMAD IRLANDY NOPAN, S.STP',
+                'nip' => '19830626 200112 1 003',
+                'pangkat' => 'Pembina Tk. I, IV/b',
+                'icon' => 'fas fa-building',
+            ],
+            [
+                'jabatan' => 'Kepala Bagian Program dan Keuangan',
+                'nama' => 'Dra. SURATININGSIH, MM',
+                'nip' => '19690323 199503 2 003',
+                'pangkat' => 'Pembina Tk. I, IV/b',
+                'icon' => 'fas fa-coins',
+            ],
+            [
+                'jabatan' => 'Kepala Bagian Persidangan dan Perundang-undangan',
+                'nama' => 'H. APLAHUNNAJAT, S.Sos',
+                'nip' => '19691126 199001 1 001',
+                'pangkat' => 'Pembina Tk. I, IV/b',
+                'icon' => 'fas fa-gavel',
+            ],
+            [
+                'jabatan' => 'Kepala Bagian Fasilitasi Penganggaran dan Pengawasan',
+                'nama' => 'TONNY SOEWANDI, ST',
+                'nip' => '19701030 199803 1 005',
+                'pangkat' => 'Pembina, IV/a',
+                'icon' => 'fas fa-chart-line',
+            ],
         ];
 
         $duties = [
@@ -267,10 +305,38 @@ class AboutController extends Controller
         ];
 
         $divisions = [
-            ['Bagian Umum & Kepegawaian', 'fas fa-building', 'var(--primary)'],
-            ['Bagian Persidangan & Risalah', 'fas fa-gavel', '#8A6D0B'],
-            ['Bagian Humas & Protokol', 'fas fa-bullhorn', '#1E6B43'],
-            ['Bagian Hukum & Perundangan', 'fas fa-balance-scale', '#6D28D9'],
+            [
+                'jabatan' => 'Kepala Bagian Umum dan Kepegawaian',
+                'nama' => 'MUHAMAD IRLANDY NOPAN, S.STP',
+                'nip' => '19830626 200112 1 003',
+                'pangkat' => 'Pembina Tk. I, IV/b',
+                'icon' => 'fas fa-building',
+                'warna' => 'var(--primary)',
+            ],
+            [
+                'jabatan' => 'Kepala Bagian Program dan Keuangan',
+                'nama' => 'Dra. SURATININGSIH, MM',
+                'nip' => '19690323 199503 2 003',
+                'pangkat' => 'Pembina Tk. I, IV/b',
+                'icon' => 'fas fa-coins',
+                'warna' => '#8A6D0B',
+            ],
+            [
+                'jabatan' => 'Kepala Bagian Persidangan dan Perundang-undangan',
+                'nama' => 'H. APLAHUNNAJAT, S.Sos',
+                'nip' => '19691126 199001 1 001',
+                'pangkat' => 'Pembina Tk. I, IV/b',
+                'icon' => 'fas fa-gavel',
+                'warna' => '#1E6B43',
+            ],
+            [
+                'jabatan' => 'Kepala Bagian Fasilitasi Penganggaran dan Pengawasan',
+                'nama' => 'TONNY SOEWANDI, ST',
+                'nip' => '19701030 199803 1 005',
+                'pangkat' => 'Pembina, IV/a',
+                'icon' => 'fas fa-chart-line',
+                'warna' => '#6D28D9',
+            ],
         ];
 
         $officeHours = [
@@ -280,6 +346,7 @@ class AboutController extends Controller
         ];
 
         return view('v_tentang.sekretariat', compact(
+            'secretary',
             'leaders',
             'duties',
             'divisions',

@@ -37,14 +37,17 @@
                     <h2 style="font-size: 1.1rem; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: .75rem; margin-bottom: 1rem;">
                         <i class="fas fa-user-shield" style="margin-right: .4rem;" aria-hidden="true"></i>Pimpinan Sekretariat
                     </h2>
-                    @foreach($leaders as [$jabatan, $nama, $icon])
-                    <div style="display: flex; align-items: center; gap: .75rem; padding: .6rem 0; {{ !$loop->last ? 'border-bottom: 1px solid var(--border);' : '' }}">
-                        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0;" aria-hidden="true">
-                            <i class="{{ $icon }}"></i>
+                    @foreach($leaders as $leader)
+                    <div style="display: flex; align-items: flex-start; gap: .75rem; padding: .7rem 0; {{ !$loop->last ? 'border-bottom: 1px solid var(--border);' : '' }}">
+                        <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; margin-top: .15rem;" aria-hidden="true">
+                            <i class="{{ $leader['icon'] }}"></i>
                         </div>
-                        <div>
-                            <div style="font-size: .9rem; font-weight: 600;">{{ $nama }}</div>
-                            <div style="font-size: .8rem; color: var(--text-muted);">{{ $jabatan }}</div>
+                        <div style="min-width: 0;">
+                            <div style="font-size: .9rem; font-weight: 700; color: var(--primary);">{{ $leader['nama'] }}</div>
+                            <div style="font-size: .8rem; color: var(--text); font-weight: 500;">{{ $leader['jabatan'] }}</div>
+                            <div style="font-size: .75rem; color: var(--text-muted); margin-top: .15rem;">
+                                NIP. {{ $leader['nip'] }} &middot; {{ $leader['pangkat'] }}
+                            </div>
                         </div>
                     </div>
                     @endforeach
@@ -90,36 +93,43 @@
             <p class="text-muted">Susunan organisasi Sekretariat DPRD Kota Tangerang Selatan</p>
         </div>
 
-        {{-- Sekretaris --}}
-        <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
-            <div class="card text-center" style="border-top: 4px solid var(--primary); min-width: 260px;">
-                <div class="card-body">
-                    <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; margin: 0 auto .75rem;" aria-hidden="true">
-                        <i class="fas fa-user-tie"></i>
+        <div class="org-chart">
+            {{-- Sekretaris DPRD (Pucuk Pimpinan) --}}
+            <div class="org-root">
+                <div class="org-node org-node--root">
+                    <div class="org-node-header">
+                        <i class="{{ $secretary['icon'] }}" aria-hidden="true"></i>
+                        <span>{{ $secretary['jabatan'] }}</span>
                     </div>
-                    <h3 style="font-size: 1rem; margin-bottom: .2rem;">Sekretaris DPRD</h3>
-                    <p class="text-muted" style="font-size: .85rem; margin: 0;">Drs. H. Wahyudin, M.Si.</p>
+                    <div class="org-node-body">
+                        <div class="org-node-name">{{ $secretary['nama'] }}</div>
+                        <div class="org-node-meta">NIP. {{ $secretary['nip'] }}</div>
+                        <div class="org-node-rank">{{ $secretary['pangkat'] }}</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        {{-- Garis ke bawah --}}
-        <div style="display: flex; justify-content: center; margin-bottom: 1rem;" aria-hidden="true">
-            <div style="width: 2px; height: 32px; background: var(--border);"></div>
-        </div>
+            {{-- Garis penghubung vertikal dari Sekretaris --}}
+            <div class="org-stem" aria-hidden="true"></div>
 
-        {{-- Bagian-bagian --}}
-        <div class="grid grid-cols-4">
-            @foreach($divisions as [$nama, $icon, $warna])
-            <div class="card text-center">
-                <div class="card-body">
-                    <div style="width: 48px; height: 48px; border-radius: 50%; background: {{ $warna }}; color: #fff; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto .75rem;" aria-hidden="true">
-                        <i class="{{ $icon }}"></i>
+            {{-- 4 Kepala Bagian --}}
+            <div class="org-branches">
+                @foreach($divisions as $division)
+                <div class="org-branch">
+                    <div class="org-node" style="--node-color: {{ $division['warna'] }};">
+                        <div class="org-node-header">
+                            <i class="{{ $division['icon'] }}" aria-hidden="true"></i>
+                            <span>{{ $division['jabatan'] }}</span>
+                        </div>
+                        <div class="org-node-body">
+                            <div class="org-node-name">{{ $division['nama'] }}</div>
+                            <div class="org-node-meta">NIP. {{ $division['nip'] }}</div>
+                            <div class="org-node-rank">{{ $division['pangkat'] }}</div>
+                        </div>
                     </div>
-                    <h3 style="font-size: .925rem; font-weight: 600; margin: 0;">{{ $nama }}</h3>
                 </div>
+                @endforeach
             </div>
-            @endforeach
         </div>
     </div>
 </section>
