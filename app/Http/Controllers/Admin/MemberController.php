@@ -17,6 +17,7 @@ class MemberController extends Controller
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%')
                   ->orWhere('party', 'like', '%' . $request->search . '%')
+                  ->orWhere('electoral_district', 'like', '%' . $request->search . '%')
                   ->orWhere('commission', 'like', '%' . $request->search . '%');
         }
 
@@ -32,7 +33,8 @@ class MemberController extends Controller
 
     public function create()
     {
-        return view('v_admin.anggota.create');
+        $commissions = ['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV'];
+        return view('v_admin.anggota.create', compact('commissions'));
     }
 
     public function store(Request $request)
@@ -42,9 +44,8 @@ class MemberController extends Controller
             'party' => 'required|string|max:100',
             'electoral_district' => 'required|string|max:255',
             'position' => 'nullable|string|max:100',
-            'commission' => 'nullable|string|max:100',
+            'commission' => 'nullable|in:Komisi I,Komisi II,Komisi III,Komisi IV',
             'faction' => 'nullable|string|max:100',
-            'province' => 'nullable|string|max:100',
             'education' => 'nullable|string|max:255',
             'email' => 'nullable|email|max:150',
             'phone' => 'nullable|string|max:30',
@@ -67,9 +68,8 @@ class MemberController extends Controller
             'party' => $validated['party'],
             'electoral_district' => $validated['electoral_district'],
             'position' => $validated['position'],
-            'commission' => $validated['commission'],
+            'commission' => $validated['commission'] ?? null,
             'faction' => $validated['faction'],
-            'province' => $validated['province'] ?? 'Banten',
             'education' => $validated['education'],
             'email' => $validated['email'],
             'phone' => $validated['phone'],
@@ -85,7 +85,8 @@ class MemberController extends Controller
     public function edit(Member $anggota)
     {
         $member = $anggota;
-        return view('v_admin.anggota.edit', compact('member'));
+        $commissions = ['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV'];
+        return view('v_admin.anggota.edit', compact('member', 'commissions'));
     }
 
     public function update(Request $request, Member $anggota)
@@ -96,9 +97,8 @@ class MemberController extends Controller
             'party' => 'required|string|max:100',
             'electoral_district' => 'required|string|max:255',
             'position' => 'nullable|string|max:100',
-            'commission' => 'nullable|string|max:100',
+            'commission' => 'nullable|in:Komisi I,Komisi II,Komisi III,Komisi IV',
             'faction' => 'nullable|string|max:100',
-            'province' => 'nullable|string|max:100',
             'education' => 'nullable|string|max:255',
             'email' => 'nullable|email|max:150',
             'phone' => 'nullable|string|max:30',
@@ -123,9 +123,8 @@ class MemberController extends Controller
             'party' => $validated['party'],
             'electoral_district' => $validated['electoral_district'],
             'position' => $validated['position'],
-            'commission' => $validated['commission'],
+            'commission' => $validated['commission'] ?? null,
             'faction' => $validated['faction'],
-            'province' => $validated['province'] ?? $member->province,
             'education' => $validated['education'],
             'email' => $validated['email'],
             'phone' => $validated['phone'],

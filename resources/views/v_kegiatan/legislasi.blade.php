@@ -138,11 +138,11 @@
 {{-- Simasleg / Partisipasi Masyarakat (PRD F-14) --}}
 <section class="page-cta">
     <div class="container">
-        <h2>Partisipasi Masyarakat dalam Pembentukan Perda (Simasleg)</h2>
-        <p>Punya masukan, kajian, atau usulan terhadap rancangan peraturan daerah yang sedang dibahas? Sampaikan melalui kanal aspirasi resmi DPRD.</p>
+        <h2>Informasi Peraturan Daerah &amp; Produk Hukum (JDIH)</h2>
+        <p>Telusuri rancangan peraturan daerah, dokumen legislasi, dan jadwal pembahasan rapat resmi DPRD Kota Tangerang Selatan.</p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-            <a href="{{ route('aspirasi.create') }}" class="btn btn-white">
-                <i class="fas fa-comment-dots" style="margin-right: 0.4rem;" aria-hidden="true"></i> Berikan Masukan Raperda
+            <a href="{{ route('kegiatan.agenda') }}" class="btn btn-white">
+                <i class="fas fa-calendar-alt" style="margin-right: 0.4rem;" aria-hidden="true"></i> Lihat Agenda Pembahasan
             </a>
             <a href="{{ route('dokumen.jdih') }}" class="btn btn-outline-white">
                 <i class="fas fa-book" style="margin-right: 0.4rem;" aria-hidden="true"></i> Lihat Peraturan di JDIH

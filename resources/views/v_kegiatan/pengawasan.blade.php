@@ -1,7 +1,7 @@
 @extends('v_layouts.app')
 
 @section('title', 'Fungsi Pengawasan DPRD')
-@section('meta_description', 'Pelaksanaan fungsi pengawasan DPRD Kota Tangerang Selatan terhadap Perda, kebijakan pemerintah daerah, dan tindak lanjut aspirasi masyarakat.')
+@section('meta_description', 'Pelaksanaan fungsi pengawasan DPRD Kota Tangerang Selatan terhadap Perda dan kebijakan pemerintah daerah.')
 
 @section('content')
 
@@ -61,7 +61,7 @@
 <section class="py-8 bg-soft">
     <div class="container">
         <div class="text-center mb-6">
-            <h2>Fokus Pengawasan Komisi I–V</h2>
+            <h2>Fokus Pengawasan Komisi I–IV</h2>
             <p class="text-muted">Pembagian bidang pengawasan strategis tiap komisi terhadap mitra kerja perangkat daerah</p>
         </div>
         <div class="data-table-wrap">
@@ -96,17 +96,17 @@
     'newsCategory' => 'Pengawasan',
 ])
 
-{{-- CTA Pengawasan / Aspirasi --}}
+{{-- CTA Pengawasan --}}
 <section class="page-cta">
     <div class="container">
-        <h2>Laporkan Masalah Layanan Publik atau Sampaikan Aspirasi</h2>
-        <p>Masukan Anda membantu komisi terkait dalam mengawasi implementasi program pemerintah dan peraturan daerah.</p>
+        <h2>Pantau Pelaksanaan Pengawasan DPRD</h2>
+        <p>Telusuri jadwal rapat dengar pendapat, laporan kinerja pengawasan, dan kontak resmi DPRD Kota Tangerang Selatan.</p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-            <a href="{{ route('aspirasi.create') }}" class="btn btn-white">
-                <i class="fas fa-paper-plane" style="margin-right: 0.4rem;" aria-hidden="true"></i> Kirim Aspirasi
+            <a href="{{ route('kegiatan.agenda') }}" class="btn btn-white">
+                <i class="fas fa-calendar-alt" style="margin-right: 0.4rem;" aria-hidden="true"></i> Lihat Agenda Pengawasan
             </a>
-            <a href="{{ route('aspirasi.track') }}" class="btn btn-outline-white">
-                <i class="fas fa-search" style="margin-right: 0.4rem;" aria-hidden="true"></i> Lacak Status Aspirasi
+            <a href="{{ route('kontak') }}" class="btn btn-outline-white">
+                <i class="fas fa-envelope" style="margin-right: 0.4rem;" aria-hidden="true"></i> Hubungi Kami
             </a>
         </div>
     </div>

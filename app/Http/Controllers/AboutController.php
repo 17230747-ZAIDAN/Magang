@@ -18,7 +18,7 @@ class AboutController extends Controller
         $institutionalStats = [
             ['icon' => 'fas fa-users', 'value' => '50', 'label' => 'Anggota DPRD', 'color' => 'var(--primary)'],
             ['icon' => 'fas fa-layer-group', 'value' => '6', 'label' => 'Fraksi Dewan', 'color' => 'var(--accent)'],
-            ['icon' => 'fas fa-sitemap', 'value' => '5', 'label' => 'Komisi Bidang', 'color' => '#2c7a4b'],
+            ['icon' => 'fas fa-sitemap', 'value' => '4', 'label' => 'Komisi Bidang', 'color' => '#2c7a4b'],
             ['icon' => 'fas fa-map-marked-alt', 'value' => '7', 'label' => 'Kecamatan Diwakili', 'color' => '#7b3fa0'],
         ];
 
@@ -102,14 +102,6 @@ class AboutController extends Controller
                 'warna' => '#6D28D9',
                 'mitra' => 'Dinas Kesehatan, Dinas Pendidikan, Dinas Sosial, Dinas Ketenagakerjaan',
                 'tugas' => ['Mengawasi program kesehatan dan pendidikan', 'Memantau perlindungan sosial warga', 'Membahas Perda bidang ketenagakerjaan'],
-            ],
-            [
-                'nama' => 'Komisi V',
-                'bidang' => 'Teknologi Informasi & Komunikasi',
-                'icon' => 'fas fa-network-wired',
-                'warna' => '#C2410C',
-                'mitra' => 'Diskominfo, Dinas Statistik, BPBD, Dinas Pemadam Kebakaran',
-                'tugas' => ['Mengawasi transformasi digital pemerintah daerah', 'Memantau ketersediaan akses internet publik', 'Membahas regulasi keamanan data pemerintah daerah'],
             ],
         ];
 

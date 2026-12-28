@@ -171,12 +171,6 @@
                                 </a>
                             </li>
                             <li>
-                                <a href="{{ route('aspirasi.create') }}" style="display: flex; align-items: center; gap: 0.75rem; color: var(--text); text-decoration: none; font-size: 0.875rem;">
-                                    <i class="fas fa-comments" style="color: var(--primary); width: 20px;"></i>
-                                    Kirim Aspirasi
-                                </a>
-                            </li>
-                            <li>
                                 <a href="{{ route('kegiatan.agenda') }}" style="display: flex; align-items: center; gap: 0.75rem; color: var(--text); text-decoration: none; font-size: 0.875rem;">
                                     <i class="fas fa-calendar" style="color: var(--primary); width: 20px;"></i>
                                     Agenda Kegiatan

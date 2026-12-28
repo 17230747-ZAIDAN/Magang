@@ -28,7 +28,8 @@ class AgendaController extends Controller
     public function create()
     {
         $types = ['Sidang Paripurna', 'Rapat Komisi', 'Rapat Dengar Pendapat', 'Kunjungan Kerja', 'Sosialisasi'];
-        return view('v_admin.agenda.create', compact('types'));
+        $commissions = ['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV'];
+        return view('v_admin.agenda.create', compact('types', 'commissions'));
     }
 
     public function store(Request $request)
@@ -37,7 +38,7 @@ class AgendaController extends Controller
             'title' => 'required|string|max:255',
             'type' => 'required|string|max:100',
             'location' => 'nullable|string|max:255',
-            'commission' => 'nullable|string|max:100',
+            'commission' => 'nullable|in:Komisi I,Komisi II,Komisi III,Komisi IV',
             'start_time' => 'required|date',
             'end_time' => 'nullable|date|after_or_equal:start_time',
             'status' => 'required|in:scheduled,ongoing,completed,cancelled',
@@ -54,7 +55,8 @@ class AgendaController extends Controller
     public function edit(Agenda $agenda)
     {
         $types = ['Sidang Paripurna', 'Rapat Komisi', 'Rapat Dengar Pendapat', 'Kunjungan Kerja', 'Sosialisasi'];
-        return view('v_admin.agenda.edit', compact('agenda', 'types'));
+        $commissions = ['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV'];
+        return view('v_admin.agenda.edit', compact('agenda', 'types', 'commissions'));
     }
 
     public function update(Request $request, Agenda $agenda)
@@ -63,7 +65,7 @@ class AgendaController extends Controller
             'title' => 'required|string|max:255',
             'type' => 'required|string|max:100',
             'location' => 'nullable|string|max:255',
-            'commission' => 'nullable|string|max:100',
+            'commission' => 'nullable|in:Komisi I,Komisi II,Komisi III,Komisi IV',
             'start_time' => 'required|date',
             'end_time' => 'nullable|date|after_or_equal:start_time',
             'status' => 'required|in:scheduled,ongoing,completed,cancelled',

@@ -13,7 +13,7 @@ class AgendaSeeder extends Seeder
     public function run(): void
     {
         $types = ['Sidang Paripurna', 'Rapat Komisi', 'Rapat Kerja', 'Rapat Dengar Pendapat', 'Kunjungan Kerja'];
-        $commissions = ['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV', 'Komisi V', 'Komisi VI', 'Komisi VII', 'Komisi VIII', 'Komisi IX', 'Komisi X', 'Komisi XI'];
+        $commissions = ['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV'];
         $statuses = ['scheduled', 'ongoing', 'completed'];
 
         // Today's agendas

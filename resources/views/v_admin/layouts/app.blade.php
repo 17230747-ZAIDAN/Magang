@@ -436,6 +436,74 @@
         .alert-success { background: #DEF7EC; color: #03543F; border: 1px solid #BCF0DA; }
         .alert-danger { background: #FDE8E8; color: #9B1C1C; border: 1px solid #FBD5D5; }
 
+        /* Responsive & Interactive Helpers */
+        .admin-sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 42, 74, 0.5);
+            backdrop-filter: blur(2px);
+            z-index: 995;
+        }
+        .admin-sidebar-backdrop.show {
+            display: block;
+        }
+        body.adm-sidebar-open {
+            overflow: hidden;
+        }
+        .alert-close {
+            position: absolute;
+            top: 0.55rem;
+            right: 0.7rem;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            line-height: 1;
+            color: inherit;
+            opacity: 0.65;
+            cursor: pointer;
+            padding: 0.15rem 0.35rem;
+        }
+        .alert-close:hover {
+            opacity: 1;
+        }
+        .pw-toggle-btn {
+            position: absolute;
+            right: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--adm-text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            font-size: 0.95rem;
+        }
+        .pw-toggle-btn:hover {
+            color: var(--adm-primary);
+        }
+        .live-img-preview {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.65rem;
+            padding: 0.6rem;
+            border: 1px dashed var(--adm-border);
+            border-radius: 8px;
+            background: #F8FAFC;
+        }
+        .live-img-preview img {
+            width: 72px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .live-img-preview span {
+            font-size: 0.78rem;
+            color: var(--adm-text-muted);
+            word-break: break-all;
+        }
+
         /* Responsive */
         @media (max-width: 992px) {
             .admin-sidebar {
@@ -516,14 +584,6 @@
                 </a>
             </li>
 
-            <li class="menu-title">Layanan Publik</li>
-            <li class="menu-item">
-                <a href="{{ route('admin.aspirasi.index') }}" class="menu-link {{ request()->routeIs('admin.aspirasi.*') ? 'active' : '' }}">
-                    <i class="fas fa-comments"></i>
-                    <span>Aspirasi Warga</span>
-                </a>
-            </li>
-
             @if(Auth::check() && Auth::user()->isAdmin())
             <li class="menu-title">Pengaturan Sistem</li>
             <li class="menu-item">
@@ -551,6 +611,9 @@
             </li>
         </ul>
     </aside>
+
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop"></div>
 
     <!-- Main Content Area -->
     <div class="admin-main">
@@ -624,15 +687,7 @@
     </div>
 
     <!-- Scripts -->
-    <script>
-        const toggleBtn = document.getElementById('sidebarToggle');
-        const sidebar = document.getElementById('adminSidebar');
-        if (toggleBtn && sidebar) {
-            toggleBtn.addEventListener('click', function() {
-                sidebar.classList.toggle('show');
-            });
-        }
-    </script>
+    <script src="{{ asset('js/admin.js') }}" defer></script>
     @stack('scripts')
 </body>
 </html>

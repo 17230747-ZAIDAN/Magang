@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'Portal resmi DPRD Tangerang Selatan - Informasi berita, anggota dewan, dokumen legislasi, dan aspirasi masyarakat')">
+    <meta name="description" content="@yield('meta_description', 'Portal resmi DPRD Tangerang Selatan - Informasi berita, anggota dewan, dan dokumen legislasi')">
     <meta name="keywords" content="@yield('meta_keywords', 'DPRD Tangerang Selatan, parlemen, legislasi, anggota dewan, berita dpr')">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="@yield('title', 'Portal Parlemen') - DPRD Tangerang Selatan">
-    <meta property="og:description" content="@yield('meta_description', 'Portal resmi DPRD Tangerang Selatan - Informasi berita, anggota dewan, dokumen legislasi, dan aspirasi masyarakat')">
+    <meta property="og:description" content="@yield('meta_description', 'Portal resmi DPRD Tangerang Selatan - Informasi berita, anggota dewan, dan dokumen legislasi')">
     <title>@yield('title', 'Portal Parlemen') - DPRD Tangerang Selatan</title>
     
     <!-- Favicon -->
@@ -36,18 +36,22 @@
         <!-- Header Top -->
         <div class="header-top">
             <div class="container">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-                    <div style="display: flex; align-items: center; gap: 1.5rem; font-size: 0.825rem;">
-                        <span><i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> Kota Tangerang Selatan</span>
-                        <a href="{{ route('kontak') }}" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-                            <i class="fas fa-phone-alt" style="color: var(--accent);"></i> (021) 7562233
+                <div class="header-top-inner">
+                    <div class="header-top-group">
+                        <span class="header-top-item">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i> Kota Tangerang Selatan
+                        </span>
+                        <a href="{{ route('kontak') }}" class="header-top-item">
+                            <i class="fas fa-phone-alt" aria-hidden="true"></i> (021) 7562233
                         </a>
-                        <a href="{{ route('media.tv') }}" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-                            <i class="fas fa-tv" style="color: var(--accent);"></i> TV Parlemen
+                        <a href="{{ route('media.tv') }}" class="header-top-item">
+                            <i class="fas fa-tv" aria-hidden="true"></i> TV Parlemen
                         </a>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.8rem;">
-                        <span style="opacity: 0.9;"><i class="far fa-calendar-alt"></i> {{ now()->translatedFormat('l, d F Y') }}</span>
+                    <div class="header-top-date">
+                        <span class="header-top-item">
+                            <i class="far fa-calendar-alt" aria-hidden="true"></i> {{ now()->locale('id')->translatedFormat('l, d F Y') }}
+                        </span>
                     </div>
                 </div>
             </div>
@@ -61,15 +65,15 @@
                     <a href="{{ route('beranda') }}" class="logo">
                         <img src="{{ asset('images/Logo.png') }}" alt="Logo DPRD Kota Tangerang Selatan">
                         <div class="logo-text">
-                            <h1>DPRD KOTA TANGERANG SELATAN</h1>
-                            <p>Dewan Perwakilan Rakyat Daerah Kota Tangerang Selatan</p>
+                            <h1>DPRD Tangerang Selatan</h1>
+                            <p>Kota Tangerang Selatan</p>
                         </div>
                     </a>
                     
                     <!-- Navigation -->
-                    <nav class="nav-main">
-                        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
-                            <i class="fas fa-bars"></i>
+                    <nav class="nav-main" aria-label="Navigasi Utama">
+                        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Navigation" aria-controls="navMenu">
+                            <i class="fas fa-bars" aria-hidden="true"></i>
                         </button>
                         
                         <ul class="nav-menu" id="navMenu">
@@ -99,14 +103,14 @@
                                             <span class="mega-menu-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
                                             <span>
                                                 <span class="mega-menu-title">Informasi Anggota</span>
-                                                <span class="mega-menu-desc">Daftar profil anggota dewan, fraksi, komisi, dan daerah pemilihan</span>
+                                                <span class="mega-menu-desc">Daftar profil anggota dewan, fraksi, komisi, dan dapil</span>
                                             </span>
                                         </a>
                                         <a href="{{ route('tentang.alat-kelengkapan') }}" class="mega-menu-item {{ request()->routeIs('tentang.alat-kelengkapan') ? 'active' : '' }}">
                                             <span class="mega-menu-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></span>
                                             <span>
                                                 <span class="mega-menu-title">Alat Kelengkapan (AKD)</span>
-                                                <span class="mega-menu-desc">Susunan fraksi, Komisi I–V, dan badan-badan pendukung dewan</span>
+                                                <span class="mega-menu-desc">Susunan fraksi, Komisi I–IV, dan badan-badan pendukung dewan</span>
                                             </span>
                                         </a>
                                         <a href="{{ route('tentang.sejarah') }}" class="mega-menu-item {{ request()->routeIs('tentang.sejarah') ? 'active' : '' }}">
@@ -149,7 +153,7 @@
                                             <span class="mega-menu-icon"><i class="fas fa-file-contract" aria-hidden="true"></i></span>
                                             <span>
                                                 <span class="mega-menu-title">Fungsi Legislasi</span>
-                                                <span class="mega-menu-desc">Pemantauan Raperda, Prolegda, dan masukan masyarakat (Simasleg)</span>
+                                                <span class="mega-menu-desc">Pemantauan Raperda, Prolegda, dan produk hukum daerah</span>
                                             </span>
                                         </a>
                                         <a href="{{ route('kegiatan.anggaran') }}" class="mega-menu-item {{ request()->routeIs('kegiatan.anggaran') ? 'active' : '' }}">
@@ -163,7 +167,7 @@
                                             <span class="mega-menu-icon"><i class="fas fa-search" aria-hidden="true"></i></span>
                                             <span>
                                                 <span class="mega-menu-title">Fungsi Pengawasan</span>
-                                                <span class="mega-menu-desc">Rapat dengar pendapat, pengawasan Perda, dan tindak lanjut aspirasi</span>
+                                                <span class="mega-menu-desc">Rapat dengar pendapat dan pengawasan pelaksanaan Perda</span>
                                             </span>
                                         </a>
                                         <a href="{{ route('kegiatan.diplomasi') }}" class="mega-menu-item {{ request()->routeIs('kegiatan.diplomasi') ? 'active' : '' }}">
@@ -184,28 +188,38 @@
                                 </div>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('anggota.index') }}" class="nav-link {{ request()->routeIs('anggota.*') ? 'active' : '' }}">Anggota Dewan</a>
+                                <a href="{{ route('anggota.index') }}" class="nav-link {{ request()->routeIs('anggota.*') ? 'active' : '' }}">Anggota</a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ route('berita.index') }}" class="nav-link {{ request()->routeIs('berita.*') ? 'active' : '' }}">Berita</a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('dokumen.index') }}" class="nav-link {{ request()->routeIs('dokumen.*') ? 'active' : '' }}">Dokumen & JDIH</a>
+                                <a href="{{ route('dokumen.index') }}" class="nav-link {{ request()->routeIs('dokumen.*') ? 'active' : '' }}">Dokumen</a>
+                            </li>
+                            <li class="nav-mobile-search">
+                                <form action="{{ route('search') }}" method="GET" class="search-box">
+                                    <input type="text" name="q" class="search-input" placeholder="Cari informasi..." value="{{ request('q') }}">
+                                    <button type="submit" class="search-btn" aria-label="Cari">
+                                        <i class="fas fa-search" aria-hidden="true"></i>
+                                    </button>
+                                </form>
                             </li>
                         </ul>
                         
-                        <!-- Search Box -->
-                        <form action="{{ route('search') }}" method="GET" class="search-box">
-                            <input type="text" name="q" class="search-input" placeholder="Cari informasi..." value="{{ request('q') }}">
+                        <!-- Search Box (Desktop) -->
+                        <form action="{{ route('search') }}" method="GET" class="search-box nav-desktop-search">
+                            <input type="text" name="q" class="search-input" placeholder="Cari... ( / )" value="{{ request('q') }}">
                             <button type="submit" class="search-btn" aria-label="Cari">
-                                <i class="fas fa-search"></i>
+                                <i class="fas fa-search" aria-hidden="true"></i>
                             </button>
                         </form>
                     </nav>
                 </div>
             </div>
         </div>
+        <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </header>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
     <!-- Main Content -->
     <main>
@@ -218,20 +232,26 @@
             <div class="footer-content">
                 <!-- About Section -->
                 <div class="footer-section">
-                    <h3>Dewan Perwakilan Rakyat Daerah Tangerang Selatan</h3>
-                    <p>Lembaga negara yang memegang kekuasaan membentuk undang-undang, fungsi anggaran, dan fungsi pengawasan.</p>
+                    <div class="footer-brand">
+                        <img src="{{ asset('images/Logo.png') }}" alt="Logo DPRD Kota Tangerang Selatan">
+                        <div>
+                            <h3>DPRD Tangerang Selatan</h3>
+                            <span>Kota Tangerang Selatan</span>
+                        </div>
+                    </div>
+                    <p>Lembaga perwakilan rakyat daerah yang menjalankan fungsi legislasi, anggaran, dan pengawasan secara transparan demi kemajuan Kota Tangerang Selatan.</p>
                     <div class="social-links">
-                        <a href="https://www.facebook.com/share/1J4U6PB2gA/" class="social-link" aria-label="Facebook">
-                            <i class="fab fa-facebook-f"></i>
+                        <a href="https://www.facebook.com/share/1J4U6PB2gA/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
                         </a>
-                        <a href="https://x.com/dprdtangselkota" class="social-link" aria-label="Twitter">
-                            <i class="fab fa-twitter"></i>
+                        <a href="https://x.com/dprdtangselkota" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
                         </a>
-                        <a href="https://instagram.com/dprdtangselkota" class="social-link" aria-label="Instagram">
-                            <i class="fab fa-instagram"></i>
+                        <a href="https://instagram.com/dprdtangselkota" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
-                        <a href="https://youtube.com/@dprdtangerangselatan" class="social-link" aria-label="YouTube">
-                            <i class="fab fa-youtube"></i>
+                        <a href="https://youtube.com/@dprdtangerangselatan" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
@@ -239,128 +259,75 @@
                 <!-- Contact Section -->
                 <div class="footer-section">
                     <h3>Kontak</h3>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt"></i> Jl. Raya Serpong No.1, Setu, Kec. Setu, Kota Tangerang Selatan, Banten 15314</li>
-                        <li><i class="fas fa-phone"></i> (021) 7562233</li>
-                        <li><i class="fas fa-fax"></i> (021) 5715.245</li>
-                        <li><i class="fas fa-envelope"></i> humas@dpr.go.id</li>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>Jl. Raya Serpong No.1, Setu, Kec. Setu, Kota Tangerang Selatan, Banten 15314</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                            <span>(021) 7562233</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:sekretariat@dprd-tangsel.go.id">sekretariat@dprd-tangsel.go.id</a>
+                        </li>
                     </ul>
                 </div>
                 
                 <!-- Quick Links -->
                 <div class="footer-section">
                     <h3>Tautan Cepat</h3>
-                    <ul>
+                    <ul class="footer-links">
                         <li><a href="{{ route('tentang.profil') }}">Profil DPRD</a></li>
-                        <li><a href="{{ route('tentang.alat-kelengkapan') }}">Alat Kelengkapan Dewan</a></li>
-                        <li><a href="{{ route('tentang.sejarah') }}">Sejarah DPRD</a></li>
-                        <li><a href="{{ route('tentang.sekretariat') }}">Sekretariat Jenderal</a></li>
+                        <li><a href="{{ route('tentang.alat-kelengkapan') }}">Alat Kelengkapan</a></li>
+                        <li><a href="{{ route('kegiatan.agenda') }}">Agenda Sidang</a></li>
+                        <li><a href="{{ route('anggota.index') }}">Anggota Dewan</a></li>
                         <li><a href="{{ route('berita.index') }}">Berita Terkini</a></li>
-                        <li><a href="{{ route('anggota.index') }}">Anggota DPRD Tangerang Selatan</a></li>
                         <li><a href="{{ route('dokumen.jdih') }}">JDIH</a></li>
                     </ul>
                 </div>
                 
-                <!-- Apps Section -->
+                <!-- Service Hours Section -->
                 <div class="footer-section">
-                    <h3>Aplikasi Mobile</h3>
-                    <p>Unduh aplikasi DPRD Tangerang Selatan untuk akses lebih mudah</p>
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
-                        <a href="#" style="display: inline-block;">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 40px;">
-                        </a>
-                        <a href="#" style="display: inline-block;">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store" style="height: 40px;">
-                        </a>
+                    <h3>Jam Layanan</h3>
+                    <div class="footer-hours">
+                        <div class="footer-hours-row">
+                            <span>Senin – Kamis</span>
+                            <span>08.00 – 16.00 WIB</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span>Jumat</span>
+                            <span>08.00 – 16.30 WIB</span>
+                        </div>
+                        <div class="footer-hours-row">
+                            <span>Sabtu – Minggu</span>
+                            <span>Tutup</span>
+                        </div>
                     </div>
+                    <p style="margin-top: 1rem; font-size: 0.8rem;">
+                        <a href="{{ route('media.tv') }}" style="display: inline-flex; align-items: center; gap: 0.45rem; color: var(--accent-light); font-weight: 600;">
+                            <i class="fas fa-tv" aria-hidden="true"></i> Kunjungi TV Parlemen
+                        </a>
+                    </p>
                 </div>
             </div>
             
             <!-- Footer Bottom -->
             <div class="footer-bottom">
-                <p>&copy; 2026 Dewan Perwakilan Rakyat Daerah Kota Tangerang Selatan. Hak Cipta Dilindungi.</p>
+                <p>&copy; {{ date('Y') }} Dewan Perwakilan Rakyat Daerah Kota Tangerang Selatan. Hak Cipta Dilindungi.</p>
+                <p>Portal Informasi Resmi DPRD Tangsel</p>
             </div>
         </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
     <!-- Scripts -->
-    <script>
-        // Mobile Menu & Mega-Menu Dropdown Toggles
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-        const dropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
-
-        function setMobileMenuState(open) {
-            if (!navMenu || !menuToggle) return;
-            navMenu.classList.toggle('is-open', open);
-            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        }
-
-        function setDropdownState(item, open) {
-            if (!item) return;
-            const toggle = item.querySelector('.nav-link-dropdown');
-            item.classList.toggle('is-open', open);
-            if (toggle) {
-                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            }
-        }
-
-        function closeAllDropdowns(exceptItem = null) {
-            dropdownItems.forEach(function(item) {
-                if (item !== exceptItem) {
-                    setDropdownState(item, false);
-                }
-            });
-        }
-
-        if (menuToggle && navMenu) {
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.addEventListener('click', function(event) {
-                event.stopPropagation();
-                setMobileMenuState(!navMenu.classList.contains('is-open'));
-            });
-        }
-
-        dropdownItems.forEach(function(item) {
-            const toggle = item.querySelector('.nav-link-dropdown');
-            if (!toggle) return;
-            toggle.addEventListener('click', function(event) {
-                if (window.innerWidth < 1024) {
-                    event.preventDefault();
-                    const willOpen = !item.classList.contains('is-open');
-                    closeAllDropdowns(item);
-                    setDropdownState(item, willOpen);
-                }
-            });
-        });
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeAllDropdowns();
-                if (window.innerWidth < 1024) {
-                    setMobileMenuState(false);
-                }
-            }
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(event) {
-            if (!event.target.closest('.nav-main')) {
-                closeAllDropdowns();
-                if (window.innerWidth < 1024) {
-                    setMobileMenuState(false);
-                }
-            }
-        });
-
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            if (window.innerWidth >= 1024) {
-                setMobileMenuState(false);
-                closeAllDropdowns();
-            }
-        });
-    </script>
+    <script src="{{ asset('js/portal.js') }}" defer></script>
     
     @stack('scripts')
 </body>

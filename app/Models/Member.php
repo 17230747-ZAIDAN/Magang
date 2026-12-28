@@ -68,6 +68,14 @@ class Member extends Model
     }
 
     /**
+     * Scope untuk filter berdasarkan dapil (daerah pemilihan)
+     */
+    public function scopeByDapil($query, $dapil)
+    {
+        return $query->where('electoral_district', $dapil);
+    }
+
+    /**
      * Scope untuk filter berdasarkan provinsi
      */
     public function scopeByProvince($query, $province)

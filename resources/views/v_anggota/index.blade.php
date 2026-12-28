@@ -35,13 +35,13 @@
                     </select>
                 </div>
                 
-                <!-- Province Filter -->
+                <!-- Dapil Filter -->
                 <div>
-                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Provinsi</label>
-                    <select name="province" style="width: 100%; padding: 0.625rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem;">
-                        <option value="">Semua Provinsi</option>
-                        @foreach($provinces as $province)
-                        <option value="{{ $province }}" {{ request('province') == $province ? 'selected' : '' }}>{{ $province }}</option>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Dapil</label>
+                    <select name="dapil" style="width: 100%; padding: 0.625rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem;">
+                        <option value="">Semua Dapil</option>
+                        @foreach($dapils as $dapil)
+                        <option value="{{ $dapil }}" {{ request('dapil') == $dapil ? 'selected' : '' }}>{{ $dapil }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -63,7 +63,7 @@
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-search"></i> Filter
                 </button>
-                @if(request()->hasAny(['search', 'party', 'province', 'commission', 'faction']))
+                @if(request()->hasAny(['search', 'party', 'dapil', 'commission', 'faction']))
                 <a href="{{ route('anggota.index') }}" class="btn btn-secondary">
                     <i class="fas fa-redo"></i> Reset
                 </a>
@@ -119,13 +119,8 @@
                             @if($member->commission)
                             <div><i class="fas fa-layer-group" style="width: 20px; text-align: center;"></i> {{ $member->commission }}</div>
                             @endif
-                            @if($member->province)
-                            <div><i class="fas fa-map-marker-alt" style="width: 20px; text-align: center;"></i> {{ $member->province }}</div>
-                            @endif
                             @if($member->electoral_district)
-                            <div style="font-size: 0.8125rem; color: var(--text-light); margin-top: 0.25rem;">
-                                Dapil: {{ $member->electoral_district }}
-                            </div>
+                            <div><i class="fas fa-map-marker-alt" style="width: 20px; text-align: center;"></i> {{ $member->electoral_district }}</div>
                             @endif
                         </div>
                         

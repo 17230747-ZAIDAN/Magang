@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Agenda;
-use App\Models\Aspiration;
 use App\Models\Document;
 use App\Models\News;
 use Illuminate\Http\Request;
@@ -84,10 +83,7 @@ class KegiatanController extends Controller
         $agendas = $query->paginate(10)->withQueryString();
 
         $types = Agenda::distinct()->orderBy('type')->pluck('type');
-        $commissions = Agenda::whereNotNull('commission')
-            ->distinct()
-            ->orderBy('commission')
-            ->pluck('commission');
+        $commissions = collect(['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV']);
 
         return view('v_kegiatan.agenda', compact(
             'agendas',
@@ -147,7 +143,7 @@ class KegiatanController extends Controller
             [
                 'judul' => 'Raperda Sistem Pemerintahan Berbasis Elektronik (SPBE)',
                 'inisiasi' => 'Inisiatif DPRD',
-                'alat_kelengkapan' => 'Komisi V',
+                'alat_kelengkapan' => 'Komisi I',
                 'tahap' => 'Perencanaan / Prolegda',
                 'progres' => 30,
                 'badge' => 'badge-info',
@@ -253,13 +249,13 @@ class KegiatanController extends Controller
     {
         $rdpCount = $this->safeCount('agendas', fn () => Agenda::byType('Rapat Dengar Pendapat')->count());
         $kunjunganCount = $this->safeCount('agendas', fn () => Agenda::byType('Kunjungan Kerja')->count());
-        $aspirationsCount = $this->safeCount('aspirations', fn () => Aspiration::count());
+        $newsCount = $this->safeCount('news', fn () => News::published()->byCategory('Pengawasan')->count());
 
         $stats = [
             ['icon' => 'fas fa-comments', 'value' => (string) ($rdpCount ?: 24), 'label' => 'Rapat Dengar Pendapat', 'color' => 'var(--primary)'],
             ['icon' => 'fas fa-hard-hat', 'value' => (string) ($kunjunganCount ?: 14), 'label' => 'Pengawasan Lapangan', 'color' => '#1E6B43'],
             ['icon' => 'fas fa-clipboard-check', 'value' => '45', 'label' => 'Rekomendasi Kebijakan', 'color' => '#8A6D0B'],
-            ['icon' => 'fas fa-inbox', 'value' => (string) $aspirationsCount, 'label' => 'Aspirasi Diterima Portal', 'color' => '#6D28D9'],
+            ['icon' => 'fas fa-newspaper', 'value' => (string) $newsCount, 'label' => 'Liputan Pengawasan', 'color' => '#6D28D9'],
         ];
 
         $instruments = [
@@ -294,7 +290,6 @@ class KegiatanController extends Controller
             ['Komisi II', 'Keuangan, Pendapatan & UMKM', 'Optimalisasi PAD, transparansi belanja daerah, dan stabilitas harga bahan pokok.'],
             ['Komisi III', 'Infrastruktur & Lingkungan Hidup', 'Progres drainase pengendali banjir, jalan kota, pengelolaan sampah, dan ruang terbuka hijau.'],
             ['Komisi IV', 'Pendidikan, Kesehatan & Sosial', 'PPDB yang berkeadilan, kualitas layanan RSUD/puskesmas, serta bantuan sosial tepat sasaran.'],
-            ['Komisi V', 'Teknologi Informasi & Kebencanaan', 'Keamanan data layanan publik digital, akses internet warga, dan kesiapsiagaan BPBD/Damkar.'],
         ];
 
         $relatedNews = $this->getRelatedNews('Pengawasan', 3);

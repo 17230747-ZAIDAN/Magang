@@ -80,7 +80,7 @@
                     </div>
                     <h3 class="card-title">Fungsi Pengawasan</h3>
                     <p style="color: var(--text-muted); font-size: 0.925rem;">Mengawasi pelaksanaan Perda dan peraturan perundang-undangan lainnya, serta pelaksanaan kebijakan pemerintah daerah Kota Tangerang Selatan.</p>
-                    <a href="{{ route('aspirasi.create') }}" class="btn btn-sm btn-secondary">Sampaikan Aspirasi</a>
+                    <a href="{{ route('kegiatan.pengawasan') }}" class="btn btn-sm btn-secondary">Lihat Pengawasan</a>
                 </div>
             </div>
         </div>
@@ -192,13 +192,13 @@
 <section class="tentang-cta">
     <div class="container">
         <h2>Ingin Tahu Lebih Lanjut?</h2>
-        <p>Temukan informasi anggota dewan, telusuri dokumen legislasi, dan sampaikan aspirasi Anda secara langsung.</p>
+        <p>Temukan informasi anggota dewan, telusuri dokumen legislasi, dan hubungi kontak resmi DPRD Kota Tangerang Selatan.</p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
             <a href="{{ route('anggota.index') }}" class="btn btn-outline-white">
                 <i class="fas fa-users" style="margin-right: .4rem;" aria-hidden="true"></i> Lihat Anggota Dewan
             </a>
-            <a href="{{ route('aspirasi.create') }}" class="btn btn-white">
-                <i class="fas fa-comment-dots" style="margin-right: .4rem;" aria-hidden="true"></i> Sampaikan Aspirasi
+            <a href="{{ route('kontak') }}" class="btn btn-white">
+                <i class="fas fa-envelope" style="margin-right: .4rem;" aria-hidden="true"></i> Hubungi Kami
             </a>
         </div>
     </div>

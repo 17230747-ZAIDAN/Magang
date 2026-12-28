@@ -68,14 +68,12 @@
     </div>
 
     <div class="card" style="padding: 1.25rem; display: flex; align-items: center; gap: 1rem;">
-        <div style="width: 50px; height: 50px; border-radius: 10px; background: #FDE8E8; color: #9B1C1C; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
-            <i class="fas fa-comments"></i>
+        <div style="width: 50px; height: 50px; border-radius: 10px; background: #EDE9FE; color: #6D28D9; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;">
+            <i class="fas fa-images"></i>
         </div>
         <div>
-            <div style="font-size: 0.8rem; color: var(--adm-text-muted); font-weight: 600;">ASPIRASI (PENDING)</div>
-            <div style="font-size: 1.45rem; font-weight: 700; color: var(--adm-danger);">
-                {{ $stats['pending_aspirations'] }} <span style="font-size: 0.85rem; font-weight: normal; color: var(--adm-text-muted);">/ {{ $stats['total_aspirations'] }}</span>
-            </div>
+            <div style="font-size: 0.8rem; color: var(--adm-text-muted); font-weight: 600;">GALERI KEGIATAN</div>
+            <div style="font-size: 1.45rem; font-weight: 700; color: var(--adm-primary);">{{ $stats['total_galleries'] }}</div>
         </div>
     </div>
 </div>
@@ -121,47 +119,40 @@
         </div>
     </div>
 
-    <!-- Recent Aspirations Table -->
+    <!-- Upcoming Agendas Table -->
     <div class="card">
         <div class="card-header">
-            <h3>Aspirasi Masuk Terbaru</h3>
-            <a href="{{ route('admin.aspirasi.index') }}" class="btn btn-sm btn-outline">Lihat Semua</a>
+            <h3>Agenda Sidang Mendatang</h3>
+            <a href="{{ route('admin.agenda.index') }}" class="btn btn-sm btn-outline">Lihat Semua</a>
         </div>
         <div class="card-body" style="padding: 0;">
             <div class="table-responsive">
                 <table class="adm-table">
                     <thead>
                         <tr>
-                            <th>Pengirim</th>
-                            <th>Subjek</th>
-                            <th>Status</th>
+                            <th>Agenda</th>
+                            <th>Komisi</th>
+                            <th>Jadwal</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse($recentAspirations as $asp)
+                        @forelse($upcomingAgendas as $agenda)
                         <tr>
                             <td>
-                                <div style="font-weight: 600;">{{ $asp->name }}</div>
-                                <div style="font-size: 0.75rem; color: var(--adm-text-muted);">{{ $asp->email }}</div>
-                            </td>
-                            <td>
-                                <a href="{{ route('admin.aspirasi.show', $asp->id) }}" style="color: var(--adm-primary); font-weight: 500; text-decoration: none;">
-                                    {{ Str::limit($asp->subject, 30) }}
+                                <a href="{{ route('admin.agenda.edit', $agenda->id) }}" style="color: var(--adm-primary); font-weight: 500; text-decoration: none;">
+                                    {{ Str::limit($agenda->title, 35) }}
                                 </a>
                             </td>
                             <td>
-                                @if($asp->status === 'pending')
-                                    <span class="badge badge-warning">Menunggu</span>
-                                @elseif($asp->status === 'reviewed')
-                                    <span class="badge badge-info">Ditinjau</span>
-                                @else
-                                    <span class="badge badge-success">Dibalas</span>
-                                @endif
+                                <span class="badge badge-info">{{ $agenda->commission ?? 'Umum' }}</span>
+                            </td>
+                            <td style="color: var(--adm-text-muted); font-size: 0.8rem;">
+                                {{ $agenda->start_time ? $agenda->start_time->format('d/m/Y H:i') : '-' }}
                             </td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="3" style="text-align: center; color: var(--adm-text-muted);">Belum ada aspirasi masuk.</td>
+                            <td colspan="3" style="text-align: center; color: var(--adm-text-muted);">Belum ada agenda mendatang.</td>
                         </tr>
                         @endforelse
                     </tbody>

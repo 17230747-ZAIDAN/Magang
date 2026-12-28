@@ -19,13 +19,13 @@ class NewsSeeder extends Seeder
             [
                 'title' => 'DPR RI Sahkan RUU Kesehatan sebagai Undang-Undang',
                 'category' => 'Legislasi',
-                'content' => 'Jakarta - Dewan Perwakilan Rakyat Republik Indonesia (DPR RI) dalam Rapat Paripurna hari ini resmi mengesahkan Rancangan Undang-Undang (RUU) tentang Kesehatan menjadi Undang-Undang. Pengesahan ini dilakukan setelah melalui pembahasan intensif di tingkat Komisi IX DPR RI bersama Pemerintah.
+                'content' => 'Jakarta - Dewan Perwakilan Rakyat Republik Indonesia (DPR RI) dalam Rapat Paripurna hari ini resmi mengesahkan Rancangan Undang-Undang (RUU) tentang Kesehatan menjadi Undang-Undang. Pengesahan ini dilakukan setelah melalui pembahasan intensif di tingkat Komisi IV DPRD bersama Pemerintah.
 
 Ketua DPR RI menyampaikan bahwa pengesahan UU Kesehatan ini merupakan langkah strategis dalam memperkuat sistem kesehatan nasional. "Undang-undang ini akan menjadi payung hukum yang kuat untuk meningkatkan akses dan kualitas layanan kesehatan bagi seluruh rakyat Indonesia," ujarnya dalam sambutannya.
 
 UU Kesehatan yang baru ini mengatur berbagai aspek penting dalam penyelenggaraan kesehatan, termasuk jaminan kesehatan universal, standar fasilitas kesehatan, tenaga kesehatan, serta pengawasan obat dan makanan. Salah satu poin penting dalam undang-undang ini adalah penguatan sistem rujukan kesehatan dan peningkatan anggaran kesehatan.
 
-Anggota Komisi IX DPR RI menjelaskan bahwa dalam penyusunan RUU ini, DPR telah melakukan serangkaian kunjungan kerja ke berbagai daerah dan mendengar masukan dari berbagai pemangku kepentingan, termasuk tenaga kesehatan, organisasi profesi, dan masyarakat.
+Anggota Komisi IV DPRD menjelaskan bahwa dalam penyusunan RUU ini, DPR telah melakukan serangkaian kunjungan kerja ke berbagai daerah dan mendengar masukan dari berbagai pemangku kepentingan, termasuk tenaga kesehatan, organisasi profesi, dan masyarakat.
 
 Pemerintah menyambut baik pengesahan ini dan berkomitmen untuk segera menyiapkan peraturan pelaksanaan. Menteri Kesehatan menyatakan akan segera berkoordinasi dengan kementerian terkait untuk memastikan implementasi UU ini berjalan efektif.
 
@@ -38,7 +38,7 @@ UU Kesehatan ini diharapkan dapat menjawab tantangan kesehatan di era modern, te
                 'category' => 'Anggaran',
                 'content' => 'Jakarta - Pembahasan Rancangan Anggaran Pendapatan dan Belanja Negara (RAPBN) Tahun Anggaran 2027 telah memasuki tahap Pembicaraan Tingkat II di DPR RI. Dalam tahap ini, komisi-komisi akan melakukan pembahasan detail bersama kementerian/lembaga terkait.
 
-Ketua Komisi XI DPR RI mengatakan bahwa pembahasan APBN tahun ini fokus pada pemulihan ekonomi pascapandemi dan akselerasi pertumbuhan ekonomi yang inklusif. "Kami akan memastikan alokasi anggaran tepat sasaran dan dapat meningkatkan kesejahteraan rakyat," katanya.
+Ketua Komisi II DPRD mengatakan bahwa pembahasan APBN tahun ini fokus pada pemulihan ekonomi pascapandemi dan akselerasi pertumbuhan ekonomi yang inklusif. "Kami akan memastikan alokasi anggaran tepat sasaran dan dapat meningkatkan kesejahteraan rakyat," katanya.
 
 RAPBN 2027 mengasumsikan pertumbuhan ekonomi 5,3-5,6 persen dengan inflasi terkendali pada kisaran 2,5 persen. Pemerintah juga menargetkan defisit anggaran tidak lebih dari 2,8 persen dari Produk Domestik Bruto (PDB).
 

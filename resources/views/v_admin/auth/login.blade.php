@@ -178,6 +178,21 @@
             text-decoration: none;
             font-weight: 600;
         }
+        .pw-toggle-btn {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #718096;
+            cursor: pointer;
+            padding: 0.25rem;
+            font-size: 0.95rem;
+        }
+        .pw-toggle-btn:hover {
+            color: var(--primary);
+        }
     </style>
 </head>
 <body>
@@ -238,5 +253,6 @@
         </div>
     </div>
 
+    <script src="{{ asset('js/admin.js') }}" defer></script>
 </body>
 </html>

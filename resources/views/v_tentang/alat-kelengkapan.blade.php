@@ -1,7 +1,7 @@
 @extends('v_layouts.app')
 
 @section('title', 'Alat Kelengkapan DPRD Kota Tangerang Selatan')
-@section('meta_description', 'Alat Kelengkapan Dewan (AKD) DPRD Kota Tangerang Selatan: Pimpinan, Fraksi, Komisi I–V, Bapemperda, Badan Anggaran, Badan Musyawarah, dan Badan Kehormatan.')
+@section('meta_description', 'Alat Kelengkapan Dewan (AKD) DPRD Kota Tangerang Selatan: Pimpinan, Fraksi, Komisi I–IV, Bapemperda, Badan Anggaran, Badan Musyawarah, dan Badan Kehormatan.')
 
 @section('content')
 

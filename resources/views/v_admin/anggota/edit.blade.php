@@ -46,7 +46,12 @@
 
                 <div class="form-group">
                     <label class="form-label" for="commission">Komisi</label>
-                    <input type="text" id="commission" name="commission" class="form-control" value="{{ old('commission', $member->commission) }}">
+                    <select id="commission" name="commission" class="form-control">
+                        <option value="">— Pilih Komisi —</option>
+                        @foreach($commissions as $com)
+                        <option value="{{ $com }}" {{ old('commission', $member->commission) == $com ? 'selected' : '' }}>{{ $com }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
 

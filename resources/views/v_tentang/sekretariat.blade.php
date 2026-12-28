@@ -27,8 +27,8 @@
                     <a href="{{ route('dokumen.index') }}" class="btn btn-primary btn-sm">
                         <i class="fas fa-folder-open" style="margin-right: .35rem;" aria-hidden="true"></i> Arsip &amp; Dokumen Publik
                     </a>
-                    <a href="{{ route('aspirasi.create') }}" class="btn btn-secondary btn-sm">
-                        <i class="fas fa-paper-plane" style="margin-right: .35rem;" aria-hidden="true"></i> Layanan Aspirasi / PPID
+                    <a href="{{ route('kontak') }}" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-envelope" style="margin-right: .35rem;" aria-hidden="true"></i> Hubungi Sekretariat
                     </a>
                 </div>
             </div>
@@ -170,17 +170,17 @@
     </div>
 </section>
 
-{{-- CTA Aspirasi --}}
+{{-- CTA Kontak --}}
 <section class="tentang-cta">
     <div class="container">
-        <h2>Ada Pertanyaan atau Aspirasi?</h2>
-        <p>Sekretariat DPRD siap membantu menyampaikan aspirasi dan permohonan informasi publik Anda kepada alat kelengkapan dewan yang tepat.</p>
+        <h2>Ada Pertanyaan atau Permohonan Informasi?</h2>
+        <p>Sekretariat DPRD siap membantu layanan informasi publik (PPID) dan administrasi kelembagaan sesuai jam operasional.</p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
             <a href="{{ route('kontak') }}" class="btn btn-outline-white">
                 <i class="fas fa-envelope" style="margin-right: .4rem;" aria-hidden="true"></i> Hubungi Kami
             </a>
-            <a href="{{ route('aspirasi.create') }}" class="btn btn-white">
-                <i class="fas fa-comment-dots" style="margin-right: .4rem;" aria-hidden="true"></i> Sampaikan Aspirasi
+            <a href="{{ route('dokumen.index') }}" class="btn btn-white">
+                <i class="fas fa-folder-open" style="margin-right: .4rem;" aria-hidden="true"></i> Lihat Dokumen Publik
             </a>
         </div>
     </div>

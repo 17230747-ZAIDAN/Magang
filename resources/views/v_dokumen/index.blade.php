@@ -17,7 +17,7 @@
 <section class="pt-4 pb-4 bg-soft">
     <div class="container">
         <form action="{{ route('dokumen.index') }}" method="GET">
-            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div class="filter-grid-3">
                 <!-- Search -->
                 <div>
                     <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Cari Dokumen</label>

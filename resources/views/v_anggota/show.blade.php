@@ -1,7 +1,7 @@
 @extends('v_layouts.app')
 
 @section('title', $member->name . ' - Anggota DPR RI')
-@section('meta_description', 'Profil ' . $member->name . ', anggota DPR RI dari ' . ($member->province ?? 'Indonesia'))
+@section('meta_description', 'Profil ' . $member->name . ', anggota DPRD dari ' . ($member->electoral_district ?? 'Kota Tangerang Selatan'))
 
 @section('content')
 
@@ -78,19 +78,10 @@
                                     </div>
                                     @endif
                                     
-                                    @if($member->province)
-                                    <div style="display: flex; gap: 1rem;">
-                                        <div style="color: var(--text-muted); min-width: 140px;">
-                                            <i class="fas fa-map-marker-alt" style="width: 20px;"></i> Provinsi
-                                        </div>
-                                        <div style="font-weight: 600;">{{ $member->province }}</div>
-                                    </div>
-                                    @endif
-                                    
                                     @if($member->electoral_district)
                                     <div style="display: flex; gap: 1rem;">
                                         <div style="color: var(--text-muted); min-width: 140px;">
-                                            <i class="fas fa-map" style="width: 20px;"></i> Daerah Pemilihan
+                                            <i class="fas fa-map-marker-alt" style="width: 20px;"></i> Dapil
                                         </div>
                                         <div style="font-weight: 600;">{{ $member->electoral_district }}</div>
                                     </div>
@@ -270,10 +261,7 @@
                             Layanan
                         </h3>
                         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                            <a href="{{ route('aspirasi.create') }}" class="btn btn-sm btn-primary" style="width: 100%;">
-                                <i class="fas fa-paper-plane"></i> Kirim Aspirasi
-                            </a>
-                            <a href="{{ route('berita.index') }}" class="btn btn-sm btn-secondary" style="width: 100%;">
+                            <a href="{{ route('berita.index') }}" class="btn btn-sm btn-primary" style="width: 100%;">
                                 <i class="fas fa-newspaper"></i> Berita Terkini
                             </a>
                             <a href="{{ route('kegiatan.agenda') }}" class="btn btn-sm btn-secondary" style="width: 100%;">

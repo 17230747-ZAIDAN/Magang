@@ -19,9 +19,9 @@ class MemberController extends Controller
             $query->byParty($request->party);
         }
 
-        // Filter by province
-        if ($request->has('province') && $request->province != '') {
-            $query->byProvince($request->province);
+        // Filter by dapil
+        if ($request->filled('dapil')) {
+            $query->byDapil($request->dapil);
         }
 
         // Filter by commission
@@ -39,8 +39,7 @@ class MemberController extends Controller
             $search = $request->search;
             $query->where(function($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('electoral_district', 'like', "%{$search}%")
-                  ->orWhere('province', 'like', "%{$search}%");
+                  ->orWhere('electoral_district', 'like', "%{$search}%");
             });
         }
 
@@ -52,17 +51,14 @@ class MemberController extends Controller
             ->orderBy('party')
             ->pluck('party');
 
-        $provinces = Member::active()
+        $dapils = Member::active()
             ->distinct()
-            ->whereNotNull('province')
-            ->orderBy('province')
-            ->pluck('province');
+            ->whereNotNull('electoral_district')
+            ->where('electoral_district', '!=', '')
+            ->orderBy('electoral_district')
+            ->pluck('electoral_district');
 
-        $commissions = Member::active()
-            ->distinct()
-            ->whereNotNull('commission')
-            ->orderBy('commission')
-            ->pluck('commission');
+        $commissions = collect(['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV']);
 
         $factions = Member::active()
             ->distinct()
@@ -73,7 +69,7 @@ class MemberController extends Controller
         return view('v_anggota.index', compact(
             'members',
             'parties',
-            'provinces',
+            'dapils',
             'commissions',
             'factions'
         ));
@@ -130,17 +126,14 @@ class MemberController extends Controller
             ->orderBy('party')
             ->pluck('party');
 
-        $provinces = Member::active()
+        $dapils = Member::active()
             ->distinct()
-            ->whereNotNull('province')
-            ->orderBy('province')
-            ->pluck('province');
+            ->whereNotNull('electoral_district')
+            ->where('electoral_district', '!=', '')
+            ->orderBy('electoral_district')
+            ->pluck('electoral_district');
 
-        $commissions = Member::active()
-            ->distinct()
-            ->whereNotNull('commission')
-            ->orderBy('commission')
-            ->pluck('commission');
+        $commissions = collect(['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV']);
 
         $factions = Member::active()
             ->distinct()
@@ -151,7 +144,7 @@ class MemberController extends Controller
         return view('v_anggota.index', compact(
             'members',
             'parties',
-            'provinces',
+            'dapils',
             'commissions',
             'factions',
             'party'
@@ -174,17 +167,14 @@ class MemberController extends Controller
             ->orderBy('party')
             ->pluck('party');
 
-        $provinces = Member::active()
+        $dapils = Member::active()
             ->distinct()
-            ->whereNotNull('province')
-            ->orderBy('province')
-            ->pluck('province');
+            ->whereNotNull('electoral_district')
+            ->where('electoral_district', '!=', '')
+            ->orderBy('electoral_district')
+            ->pluck('electoral_district');
 
-        $commissions = Member::active()
-            ->distinct()
-            ->whereNotNull('commission')
-            ->orderBy('commission')
-            ->pluck('commission');
+        $commissions = collect(['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV']);
 
         $factions = Member::active()
             ->distinct()
@@ -195,7 +185,7 @@ class MemberController extends Controller
         return view('v_anggota.index', compact(
             'members',
             'parties',
-            'provinces',
+            'dapils',
             'commissions',
             'factions',
             'commission'

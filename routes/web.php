@@ -7,7 +7,6 @@ use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\DocumentController;
-use App\Http\Controllers\AspirationController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -16,7 +15,6 @@ use App\Http\Controllers\Admin\MemberController as AdminMemberController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\DocumentController as AdminDocumentController;
 use App\Http\Controllers\Admin\AgendaController as AdminAgendaController;
-use App\Http\Controllers\Admin\AspirationController as AdminAspirationController;
 use App\Http\Controllers\Admin\InternController as AdminInternController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 
@@ -59,15 +57,6 @@ Route::prefix('dokumen')->name('dokumen.')->group(function () {
     Route::get('/tipe/{type}', [DocumentController::class, 'byType'])->name('type');
     Route::get('/{slug}', [DocumentController::class, 'show'])->name('show');
     Route::get('/{slug}/download', [DocumentController::class, 'download'])->name('download');
-});
-
-// ========== ASPIRASI MASYARAKAT ==========
-Route::prefix('aspirasi')->name('aspirasi.')->group(function () {
-    Route::get('/', [AspirationController::class, 'create'])->name('create');
-    Route::post('/', [AspirationController::class, 'store'])->name('store');
-    Route::get('/sukses', [AspirationController::class, 'success'])->name('success');
-    Route::get('/lacak', [AspirationController::class, 'track'])->name('track');
-    Route::post('/lacak', [AspirationController::class, 'checkStatus'])->name('checkStatus');
 });
 
 // ========== TENTANG / PROFIL LEMBAGA ==========
@@ -155,12 +144,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // CRUD Agenda
         Route::resource('agenda', AdminAgendaController::class)->parameters(['agenda' => 'agenda'])->except(['show']);
-
-        // Manajemen Aspirasi Warga
-        Route::get('/aspirasi', [AdminAspirationController::class, 'index'])->name('aspirasi.index');
-        Route::get('/aspirasi/{aspirasi}', [AdminAspirationController::class, 'show'])->name('aspirasi.show');
-        Route::put('/aspirasi/{aspirasi}', [AdminAspirationController::class, 'update'])->name('aspirasi.update');
-        Route::delete('/aspirasi/{aspirasi}', [AdminAspirationController::class, 'destroy'])->name('aspirasi.destroy');
 
         // CRUD Akun Magang (Khusus Administrator Utama)
         Route::middleware('admin.only')->group(function () {
