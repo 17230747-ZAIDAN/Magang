@@ -210,8 +210,8 @@ class KegiatanController extends Controller
     public function anggaran()
     {
         $stats = [
-            ['icon' => 'fas fa-wallet', 'value' => 'Rp 4,68 T', 'label' => 'APBD Kota TA 2026', 'color' => 'var(--primary)'],
-            ['icon' => 'fas fa-chart-pie', 'value' => '91,4%', 'label' => 'Proyeksi Serapan Program', 'color' => '#1E6B43'],
+            ['icon' => 'fas fa-wallet', 'value' => 'Rp 4,85 T', 'label' => 'APBD Kota TA 2026', 'color' => 'var(--primary)'],
+            ['icon' => 'fas fa-coins', 'value' => 'Rp 3,07 T', 'label' => 'Target PAD TA 2026', 'color' => '#1E6B43'],
             ['icon' => 'fas fa-balance-scale', 'value' => '100%', 'label' => 'Dokumen Anggaran Terbuka', 'color' => '#8A6D0B'],
             ['icon' => 'fas fa-sync-alt', 'value' => '2x', 'label' => 'Pembahasan APBD & Perubahan', 'color' => '#6D28D9'],
         ];
@@ -286,10 +286,10 @@ class KegiatanController extends Controller
         ];
 
         $commissionOversight = [
-            ['Komisi I', 'Pemerintahan, Hukum & Kependudukan', 'Kualitas layanan Dukcapil, penegakan Perda oleh Satpol PP, dan tata kelola aparatur.'],
-            ['Komisi II', 'Keuangan, Pendapatan & UMKM', 'Optimalisasi PAD, transparansi belanja daerah, dan stabilitas harga bahan pokok.'],
-            ['Komisi III', 'Infrastruktur & Lingkungan Hidup', 'Progres drainase pengendali banjir, jalan kota, pengelolaan sampah, dan ruang terbuka hijau.'],
-            ['Komisi IV', 'Pendidikan, Kesehatan & Sosial', 'PPDB yang berkeadilan, kualitas layanan RSUD/puskesmas, serta bantuan sosial tepat sasaran.'],
+            ['Komisi I', 'Pemerintahan dan Hukum', 'Kualitas layanan Dukcapil, penegakan Perda oleh Satpol PP, dan tata kelola aparatur.'],
+            ['Komisi II', 'Kesejahteraan Rakyat', 'PPDB yang berkeadilan, kualitas layanan RSUD/puskesmas, serta bantuan sosial tepat sasaran.'],
+            ['Komisi III', 'Perekonomian dan Keuangan', 'Optimalisasi PAD, transparansi belanja daerah, pemberdayaan UMKM, dan stabilitas harga bahan pokok.'],
+            ['Komisi IV', 'Pembangunan', 'Progres drainase pengendali banjir, jalan kota, pengelolaan sampah, transportasi, dan layanan digital.'],
         ];
 
         $relatedNews = $this->getRelatedNews('Pengawasan', 3);

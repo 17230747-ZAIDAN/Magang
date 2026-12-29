@@ -12,7 +12,7 @@ class MemberController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Member::active()->orderBy('name', 'asc');
+        $query = Member::active()->orderedByHierarchy();
 
         // Filter by party
         if ($request->has('party') && $request->party != '') {
@@ -117,7 +117,7 @@ class MemberController extends Controller
     {
         $members = Member::active()
             ->byParty($party)
-            ->orderBy('name', 'asc')
+            ->orderedByHierarchy()
             ->paginate(24);
 
         // Get filter options
@@ -158,7 +158,7 @@ class MemberController extends Controller
     {
         $members = Member::active()
             ->byCommission($commission)
-            ->orderBy('name', 'asc')
+            ->orderedByHierarchy()
             ->paginate(24);
 
         // Get filter options

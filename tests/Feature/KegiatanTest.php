@@ -64,7 +64,7 @@ class KegiatanTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Fungsi Pengawasan Daerah');
         $response->assertSee('Mekanisme &amp; Instrumen Pengawasan', false);
-        $response->assertSee('Fokus Pengawasan Komisi I–V');
+        $response->assertSee('Fokus Pengawasan Komisi I–IV');
     }
 
     public function test_kegiatan_diplomasi_page_renders_diplomacy_sections(): void

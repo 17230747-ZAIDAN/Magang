@@ -36,9 +36,9 @@ class TentangTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Alat Kelengkapan Dewan (AKD)');
-        $response->assertSee('6 fraksi');
+        $response->assertSee('8 fraksi');
         $response->assertSee('Komisi I');
-        $response->assertSee('Komisi V');
+        $response->assertSee('Komisi IV');
         $response->assertSee('Badan Pembentukan Perda (Bapemperda / Baleg)');
         $response->assertSee('Badan Anggaran (Banggar)');
         $response->assertSee('Badan Kehormatan (BK)');

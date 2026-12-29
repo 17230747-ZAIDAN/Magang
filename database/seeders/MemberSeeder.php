@@ -9,113 +9,478 @@ use Illuminate\Support\Str;
 class MemberSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Run the database seeds for DPRD Kota Tangerang Selatan (2024–2029).
+     * Ordered strictly: Ketua DPRD -> Wakil Ketua DPRD -> Anggota.
+     * Leadership (Ketua & Wakil Ketua) have no commission.
      */
     public function run(): void
     {
-        $parties = ['PDI Perjuangan', 'Golkar', 'Gerindra', 'PKB', 'Nasdem', 'PKS', 'Demokrat', 'PAN', 'PPP'];
-        $commissions = ['Komisi I', 'Komisi II', 'Komisi III', 'Komisi IV'];
-        $positions = ['Ketua', 'Wakil Ketua', 'Anggota'];
-        $dapils = [
-            'Dapil Tangsel 1 (Ciputat)',
-            'Dapil Tangsel 2 (Ciputat Timur)',
-            'Dapil Tangsel 3 (Pamulang)',
-            'Dapil Tangsel 4 (Pondok Aren)',
-            'Dapil Tangsel 5 (Serpong)',
-            'Dapil Tangsel 6 (Serpong Utara & Setu)',
-        ];
+        // Preserve any profile photos & custom dapil already uploaded/set by admin.
+        $existingPhotos = [];
+        $existingDapils = [];
+        foreach (Member::all() as $existing) {
+            $key = $this->normalizeNameKey($existing->name);
+            if (!empty($existing->photo)) {
+                $existingPhotos[$key] = $existing->photo;
+            }
+            if (!empty($existing->electoral_district) && !str_starts_with($existing->electoral_district, 'Dapil Tangsel')) {
+                $existingDapils[$key] = $existing->electoral_district;
+            }
+        }
 
-        $sampleMembers = [
+        Member::query()->delete();
+
+        $members = [
+            // =====================================================================
+            // 1. KETUA DPRD (Non-Komisi)
+            // =====================================================================
             [
-                'name' => 'Dr. Ahmad Basuki, S.H., M.H.',
+                'name' => 'H. Abdul Rasyid, S.Ag., M.A.P',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Ketua DPRD',
+                'commission' => null,
+                'electoral_district' => 'Dapil Serpong (SETU)',
+                'biography' => 'Ketua DPRD Kota Tangerang Selatan periode 2024–2029 dari Fraksi Golkar. Anggota Badan Musyawarah dan Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+
+            // =====================================================================
+            // 2. WAKIL KETUA DPRD (Non-Komisi)
+            // =====================================================================
+            [
+                'name' => 'Dr. H. Mustopa, M.A.',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Wakil Ketua DPRD',
+                'commission' => null,
+                'biography' => 'Wakil Ketua DPRD Kota Tangerang Selatan periode 2024–2029 dan Wakil Ketua Fraksi PKS. Anggota Badan Musyawarah dan Badan Anggaran.',
+            ],
+            [
+                'name' => 'Wanto Sugito, S.Sos.I., M.Sos',
                 'party' => 'PDI Perjuangan',
-                'position' => 'Ketua',
+                'faction' => 'Fraksi PDI-P',
+                'position' => 'Wakil Ketua DPRD',
+                'commission' => null,
+                'biography' => 'Wakil Ketua DPRD Kota Tangerang Selatan periode 2024–2029 dari Fraksi PDI-P. Anggota Badan Musyawarah dan Badan Anggaran.',
+            ],
+            [
+                'name' => 'Maria Teresa Suhardja, B.Sc',
+                'party' => 'Partai Gerindra',
+                'faction' => 'Fraksi Gerindra',
+                'position' => 'Wakil Ketua DPRD',
+                'commission' => null,
+                'biography' => 'Wakil Ketua DPRD Kota Tangerang Selatan periode 2024–2029 dari Fraksi Gerindra. Anggota Badan Musyawarah dan Badan Anggaran.',
+            ],
+
+            // =====================================================================
+            // 3. ANGGOTA DPRD — KOMISI I (Bidang Pemerintahan dan Hukum)
+            // =====================================================================
+            [
+                'name' => 'Ledy M. P. Butar Butar, S.E',
+                'party' => 'PDI Perjuangan',
+                'faction' => 'Fraksi PDI-P',
+                'position' => 'Anggota',
                 'commission' => 'Komisi I',
-                'electoral_district' => 'Dapil Tangsel 1 (Ciputat)',
-                'province' => 'Banten',
-                'biography' => 'Dr. Ahmad Basuki adalah anggota DPR RI yang memiliki pengalaman panjang di bidang hukum dan politik. Beliau aktif dalam pembahasan isu-isu pertahanan, intelijen, dan komunikasi.',
-                'education' => 'S3 Ilmu Hukum - Universitas Indonesia',
+                'biography' => 'Ketua Komisi I (Bidang Pemerintahan dan Hukum) DPRD Kota Tangerang Selatan. Anggota Badan Musyawarah, Badan Anggaran, dan Bapemperda.',
             ],
             [
-                'name' => 'Ir. Siti Nurhaliza, M.T.',
-                'party' => 'Golkar',
-                'position' => 'Wakil Ketua',
-                'commission' => 'Komisi III',
-                'electoral_district' => 'Dapil Tangsel 2 (Ciputat Timur)',
-                'province' => 'Banten',
-                'biography' => 'Ir. Siti Nurhaliza memiliki latar belakang teknik dan berpengalaman dalam sektor energi dan sumber daya mineral. Beliau berkomitmen untuk mendorong transisi energi terbarukan di Indonesia.',
-                'education' => 'S2 Teknik Lingkungan - Institut Teknologi Bandung',
-            ],
-            [
-                'name' => 'Prof. Dr. Bambang Sutrisno',
-                'party' => 'Gerindra',
+                'name' => 'Ahmad Syawqi, S.Ds',
+                'party' => 'Partai Gerindra',
+                'faction' => 'Fraksi Gerindra',
                 'position' => 'Anggota',
-                'commission' => 'Komisi IV',
-                'electoral_district' => 'Dapil Tangsel 3 (Pamulang)',
-                'province' => 'Banten',
-                'biography' => 'Prof. Bambang adalah akademisi senior yang concern terhadap isu pendidikan dan kebudayaan. Beliau aktif mendorong peningkatan kualitas pendidikan nasional.',
-                'education' => 'S3 Ilmu Pendidikan - Universitas Negeri Jakarta',
+                'commission' => 'Komisi I',
+                'biography' => 'Wakil Ketua Komisi I (Bidang Pemerintahan dan Hukum) DPRD Kota Tangerang Selatan. Anggota Badan Musyawarah dan Bapemperda.',
             ],
             [
-                'name' => 'Dra. Ratna Dewi Kusuma',
+                'name' => 'H. M. Yusuf, Lc',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Sekretaris Komisi I (Bidang Pemerintahan dan Hukum) DPRD Kota Tangerang Selatan dan Anggota Badan Anggaran.',
+            ],
+            [
+                'name' => 'Aguslan Busro, S.E',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Anggota Komisi I (Bidang Pemerintahan dan Hukum) dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan dari Fraksi Golkar.',
+            ],
+            [
+                'name' => 'H. Muhamad Aziz, S.Ag., M.A',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Anggota Komisi I (Bidang Pemerintahan dan Hukum), Badan Anggaran, dan Badan Kehormatan DPRD Kota Tangerang Selatan dari Fraksi Golkar.',
+            ],
+            [
+                'name' => 'Nabil Ahmad Fauzi, M.Soc.Sc',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Anggota Komisi I (Bidang Pemerintahan dan Hukum) dan Anggota Bapemperda DPRD Kota Tangerang Selatan dari Fraksi PKS.',
+            ],
+            [
+                'name' => 'Emilio Reyhan, S.Sos',
+                'party' => 'PDI Perjuangan',
+                'faction' => 'Fraksi PDI-P',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Anggota Komisi I (Bidang Pemerintahan dan Hukum) DPRD Kota Tangerang Selatan dari Fraksi PDI-P.',
+            ],
+            [
+                'name' => 'Syauqi Farhan Mawali, S.Ikom',
+                'party' => 'Partai Gerindra',
+                'faction' => 'Fraksi Gerindra',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Wakil Ketua Fraksi Gerindra, Anggota Komisi I (Bidang Pemerintahan dan Hukum), dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'H. Mohamad Soleh',
                 'party' => 'PKB',
+                'faction' => 'Fraksi PKB',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Wakil Ketua Fraksi PKB, Anggota Komisi I (Bidang Pemerintahan dan Hukum), dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Drs. Alexander Prabu, M.Pd., M.H',
+                'party' => 'PSI',
+                'faction' => 'Fraksi PSI',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Ketua Fraksi PSI, Anggota Komisi I (Bidang Pemerintahan dan Hukum), dan Anggota Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Ir. H. Mohammad Rizki Jonis, M.Si',
+                'party' => 'Partai Demokrat',
+                'faction' => 'Fraksi Demokrat',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Ketua Fraksi Demokrat, Anggota Komisi I (Bidang Pemerintahan dan Hukum), Badan Musyawarah, dan Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Yayang Bahtiar, S.E',
+                'party' => 'PAN',
+                'faction' => 'Fraksi PPN',
+                'position' => 'Anggota',
+                'commission' => 'Komisi I',
+                'biography' => 'Ketua Fraksi PPN, Anggota Komisi I (Bidang Pemerintahan dan Hukum), Badan Musyawarah, dan Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+
+            // =====================================================================
+            // 4. ANGGOTA DPRD — KOMISI II (Bidang Kesejahteraan Rakyat)
+            // =====================================================================
+            [
+                'name' => 'H. Ricky Yuanda Bastian, S.Pd., M.M.',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Ketua Komisi II (Bidang Kesejahteraan Rakyat) DPRD Kota Tangerang Selatan. Anggota Badan Musyawarah dan Bapemperda.',
+            ],
+            [
+                'name' => 'H. Moch Ramlie MA, S.E., M.M',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Ketua Fraksi Golkar dan Wakil Ketua Komisi II (Bidang Kesejahteraan Rakyat). Anggota Badan Musyawarah dan Badan Anggaran.',
+            ],
+            [
+                'name' => 'Adi Surya Purba, S.Sos., M.I.P',
+                'party' => 'PDI Perjuangan',
+                'faction' => 'Fraksi PDI-P',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Ketua Fraksi PDI-P dan Sekretaris Komisi II (Bidang Kesejahteraan Rakyat). Anggota Badan Musyawarah, Badan Anggaran, dan Bapemperda.',
+            ],
+            [
+                'name' => 'Herna Dwi Kusumawati, S.H',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Sekretaris Fraksi Golkar, Anggota Komisi II (Bidang Kesejahteraan Rakyat), dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'H. Badrusalam, S.Sos.I',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Anggota Komisi II (Bidang Kesejahteraan Rakyat), Badan Musyawarah, dan Bapemperda DPRD Kota Tangerang Selatan dari Fraksi Golkar.',
+            ],
+            [
+                'name' => 'Dadang Darmawan, BE',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Ketua Fraksi PKS, Anggota Komisi II (Bidang Kesejahteraan Rakyat), dan Anggota Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Hj. Zulfa Sungki Setiawati, S.E',
+                'party' => 'Partai Gerindra',
+                'faction' => 'Fraksi Gerindra',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Ketua Fraksi Gerindra, Anggota Komisi II (Bidang Kesejahteraan Rakyat), Badan Musyawarah, dan Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Ahmad Andi Wibowo, S.Sos',
+                'party' => 'PKB',
+                'faction' => 'Fraksi PKB',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Anggota Komisi II (Bidang Kesejahteraan Rakyat) DPRD Kota Tangerang Selatan dari Fraksi PKB.',
+            ],
+            [
+                'name' => 'Steven Jansen S. B, S.Pd',
+                'party' => 'PSI',
+                'faction' => 'Fraksi PSI',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Sekretaris Fraksi PSI, Anggota Komisi II (Bidang Kesejahteraan Rakyat), Badan Musyawarah, dan Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'H. Yanto, S.M',
+                'party' => 'Partai Demokrat',
+                'faction' => 'Fraksi Demokrat',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Wakil Ketua Fraksi Demokrat, Anggota Komisi II (Bidang Kesejahteraan Rakyat), dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'An Daryono Wiyono',
+                'party' => 'NasDem',
+                'faction' => 'Fraksi PPN',
+                'position' => 'Anggota',
+                'commission' => 'Komisi II',
+                'biography' => 'Sekretaris Fraksi PPN dan Anggota Komisi II (Bidang Kesejahteraan Rakyat) DPRD Kota Tangerang Selatan.',
+            ],
+
+            // =====================================================================
+            // 5. ANGGOTA DPRD — KOMISI III (Bidang Perekonomian dan Keuangan)
+            // =====================================================================
+            [
+                'name' => 'Mulyanah Anwar',
+                'party' => 'Partai Gerindra',
+                'faction' => 'Fraksi Gerindra',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Ketua Komisi III (Bidang Perekonomian dan Keuangan) dan Sekretaris Fraksi Gerindra. Anggota Badan Anggaran dan Bapemperda.',
+            ],
+            [
+                'name' => 'Dra. Made Laksmi Pusparini',
+                'party' => 'PDI Perjuangan',
+                'faction' => 'Fraksi PDI-P',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Wakil Ketua Komisi III (Bidang Perekonomian dan Keuangan), Wakil Ketua Fraksi PDI-P, dan Anggota Badan Kehormatan DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Linda Eviyanti, S.H., M.Kn',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Sekretaris Komisi III (Bidang Perekonomian dan Keuangan) dan Anggota Bapemperda DPRD Kota Tangerang Selatan dari Fraksi Golkar.',
+            ],
+            [
+                'name' => 'Piter Abdul Karim, S.M',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Anggota Komisi III (Bidang Perekonomian dan Keuangan) dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan dari Fraksi Golkar.',
+            ],
+            [
+                'name' => 'Hendra Alamsyah, S.M.',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Anggota Komisi III (Bidang Perekonomian dan Keuangan) dan Anggota Badan Kehormatan DPRD Kota Tangerang Selatan dari Fraksi PKS.',
+            ],
+            [
+                'name' => 'H. Ali Rahmat, Lc. MIS',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Anggota Komisi III (Bidang Perekonomian dan Keuangan) dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan dari Fraksi PKS.',
+            ],
+            [
+                'name' => 'Hj. Rochani Amin, S.Pd.I',
+                'party' => 'PKB',
+                'faction' => 'Fraksi PKB',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Anggota Komisi III (Bidang Perekonomian dan Keuangan) dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan dari Fraksi PKB.',
+            ],
+            [
+                'name' => 'Dr. Ferdiansyah, S.E., M.M',
+                'party' => 'PSI',
+                'faction' => 'Fraksi PSI',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Wakil Ketua Fraksi PSI, Anggota Komisi III (Bidang Perekonomian dan Keuangan), dan Anggota Bapemperda DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Dr. Hj. Karlena, S.E., M.M',
+                'party' => 'Partai Demokrat',
+                'faction' => 'Fraksi Demokrat',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Sekretaris Fraksi Demokrat, Anggota Komisi III (Bidang Perekonomian dan Keuangan), dan Anggota Bapemperda DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Hasbi Ikhsan Ramadhan, S.A.B',
+                'party' => 'PAN',
+                'faction' => 'Fraksi PPN',
+                'position' => 'Anggota',
+                'commission' => 'Komisi III',
+                'biography' => 'Anggota Komisi III (Bidang Perekonomian dan Keuangan) DPRD Kota Tangerang Selatan dari Fraksi PPN.',
+            ],
+
+            // =====================================================================
+            // 6. ANGGOTA DPRD — KOMISI IV (Bidang Pembangunan)
+            // =====================================================================
+            [
+                'name' => 'Rachmat Hidayat, S.H',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
                 'position' => 'Anggota',
                 'commission' => 'Komisi IV',
-                'electoral_district' => 'Dapil Tangsel 4 (Pondok Aren)',
-                'province' => 'Banten',
-                'biography' => 'Dra. Ratna memiliki perhatian khusus pada isu kesehatan masyarakat dan jaminan sosial. Beliau aktif memperjuangkan akses kesehatan yang merata bagi seluruh rakyat.',
-                'education' => 'S1 Kesehatan Masyarakat - Universitas Airlangga',
+                'biography' => 'Ketua Komisi IV (Bidang Pembangunan) dan Wakil Ketua Fraksi Golkar. Anggota Badan Anggaran dan Bapemperda.',
+            ],
+            [
+                'name' => 'Dr. Hj. Paramitha Messayu, S.Si., M.Sc',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Wakil Ketua Komisi IV (Bidang Pembangunan) dan Sekretaris Fraksi PKS. Anggota Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'H. Edy Mamat',
+                'party' => 'Partai Gerindra',
+                'faction' => 'Fraksi Gerindra',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Sekretaris Komisi IV (Bidang Pembangunan) dan Anggota Badan Kehormatan DPRD Kota Tangerang Selatan dari Fraksi Gerindra.',
+            ],
+            [
+                'name' => 'H. Deden Juardi, S.Sos., M.Si',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Anggota Komisi IV (Bidang Pembangunan) dan Anggota Badan Anggaran DPRD Kota Tangerang Selatan dari Fraksi Golkar.',
+            ],
+            [
+                'name' => 'H. M. Salman Faris, S.E',
+                'party' => 'Partai Golongan Karya',
+                'faction' => 'Fraksi Golkar',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Anggota Komisi IV (Bidang Pembangunan) dan Anggota Badan Anggaran DPRD Kota Tangerang Selatan dari Fraksi Golkar.',
+            ],
+            [
+                'name' => 'Nusaibah Jazuli, B.B.A., MBA',
+                'party' => 'Partai Keadilan Sejahtera',
+                'faction' => 'Fraksi PKS',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Anggota Komisi IV (Bidang Pembangunan), Badan Musyawarah, dan Badan Anggaran DPRD Kota Tangerang Selatan dari Fraksi PKS.',
+            ],
+            [
+                'name' => 'Syamsul Hariyanto',
+                'party' => 'PDI Perjuangan',
+                'faction' => 'Fraksi PDI-P',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Sekretaris Fraksi PDI-P, Anggota Komisi IV (Bidang Pembangunan), dan Anggota Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Amar, S.E',
+                'party' => 'PDI Perjuangan',
+                'faction' => 'Fraksi PDI-P',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Anggota Komisi IV (Bidang Pembangunan) dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan dari Fraksi PDI-P.',
+            ],
+            [
+                'name' => 'Muthmainnah',
+                'party' => 'PKB',
+                'faction' => 'Fraksi PKB',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Ketua Fraksi PKB, Anggota Komisi IV (Bidang Pembangunan), dan Anggota Badan Anggaran DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Sudiar, S.T., M.M',
+                'party' => 'PKB',
+                'faction' => 'Fraksi PKB',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Sekretaris Fraksi PKB, Anggota Komisi IV (Bidang Pembangunan), Badan Anggaran, dan Bapemperda DPRD Kota Tangerang Selatan.',
+            ],
+            [
+                'name' => 'Yulianah, S.E., M.M',
+                'party' => 'PSI',
+                'faction' => 'Fraksi PSI',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Anggota Komisi IV (Bidang Pembangunan) dan Anggota Badan Musyawarah DPRD Kota Tangerang Selatan dari Fraksi PSI.',
+            ],
+            [
+                'name' => 'Julham Firdaus',
+                'party' => 'Partai Demokrat',
+                'faction' => 'Fraksi Demokrat',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Anggota Komisi IV (Bidang Pembangunan), Badan Anggaran, dan Badan Kehormatan DPRD Kota Tangerang Selatan dari Fraksi Demokrat.',
+            ],
+            [
+                'name' => 'H. Abdul Mutholib',
+                'party' => 'PPP',
+                'faction' => 'Fraksi PPN',
+                'position' => 'Anggota',
+                'commission' => 'Komisi IV',
+                'biography' => 'Wakil Ketua Fraksi PPN, Anggota Komisi IV (Bidang Pembangunan), dan Anggota Bapemperda DPRD Kota Tangerang Selatan.',
             ],
         ];
 
-        foreach ($sampleMembers as $data) {
+        foreach ($members as $data) {
+            $key = $this->normalizeNameKey($data['name']);
+            $isLeader = Member::isLeadershipPosition($data['position']);
+
             Member::create([
                 'name' => $data['name'],
                 'slug' => Str::slug($data['name']),
+                'photo' => $existingPhotos[$key] ?? null,
                 'party' => $data['party'],
-                'electoral_district' => $data['electoral_district'],
-                'province' => $data['province'],
-                'position' => $data['position'],
-                'commission' => $data['commission'],
-                'faction' => 'Fraksi ' . $data['party'],
-                'biography' => $data['biography'],
-                'education' => $data['education'],
-                'email' => strtolower(str_replace([' ', '.', ','], '', explode(' ', $data['name'])[0])) . '@dpr.go.id',
-                'phone' => '021-' . rand(5000000, 5999999),
-                'start_period' => now()->subYears(2),
-                'end_period' => now()->addYears(3),
-                'is_active' => true,
-            ]);
-        }
-
-        // Create more sample members
-        for ($i = 1; $i <= 50; $i++) {
-            $party = $parties[array_rand($parties)];
-            $dapil = $dapils[array_rand($dapils)];
-            $name = fake()->name();
-            
-            Member::create([
-                'name' => $name,
-                'slug' => Str::slug($name . '-' . $i),
-                'party' => $party,
-                'electoral_district' => $dapil,
+                'electoral_district' => $data['electoral_district'] ?? ($existingDapils[$key] ?? 'Kota Tangerang Selatan'),
                 'province' => 'Banten',
-                'position' => $positions[array_rand($positions)],
-                'commission' => $commissions[array_rand($commissions)],
-                'faction' => 'Fraksi ' . $party,
-                'biography' => fake()->paragraph(3),
-                'education' => fake()->randomElement([
-                    'S1 Hukum - Universitas Indonesia',
-                    'S2 Ekonomi - Universitas Gadjah Mada',
-                    'S1 Teknik - Institut Teknologi Bandung',
-                    'S2 Administrasi Publik - Universitas Brawijaya'
-                ]),
-                'email' => strtolower(str_replace(' ', '', explode(' ', $name)[0])) . $i . '@dpr.go.id',
-                'phone' => '021-' . rand(5000000, 5999999),
-                'start_period' => now()->subYears(2),
-                'end_period' => now()->addYears(3),
+                'position' => $data['position'],
+                'commission' => $isLeader ? null : $data['commission'],
+                'faction' => $data['faction'],
+                'biography' => $data['biography'],
+                'start_period' => '2024-08-29',
+                'end_period' => '2029-08-29',
                 'is_active' => true,
             ]);
         }
+    }
+
+    private function normalizeNameKey(string $name): string
+    {
+        return preg_replace('/[^a-z0-9]/', '', strtolower($name)) ?? strtolower($name);
     }
 }

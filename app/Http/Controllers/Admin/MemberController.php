@@ -12,13 +12,17 @@ class MemberController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Member::orderBy('name', 'asc');
+        $query = Member::orderedByHierarchy();
 
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('party', 'like', '%' . $request->search . '%')
-                  ->orWhere('electoral_district', 'like', '%' . $request->search . '%')
-                  ->orWhere('commission', 'like', '%' . $request->search . '%');
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('party', 'like', "%{$search}%")
+                  ->orWhere('faction', 'like', "%{$search}%")
+                  ->orWhere('electoral_district', 'like', "%{$search}%")
+                  ->orWhere('commission', 'like', "%{$search}%");
+            });
         }
 
         if ($request->filled('party')) {
@@ -62,13 +66,18 @@ class MemberController extends Controller
             $photoPath = 'uploads/members/' . $fileName;
         }
 
+        $position = $validated['position'] ?? null;
+        $commission = Member::isLeadershipPosition($position)
+            ? null
+            : ($validated['commission'] ?? null);
+
         Member::create([
             'name' => $validated['name'],
             'slug' => Str::slug($validated['name']) . '-' . Str::random(5),
             'party' => $validated['party'],
             'electoral_district' => $validated['electoral_district'],
-            'position' => $validated['position'],
-            'commission' => $validated['commission'] ?? null,
+            'position' => $position,
+            'commission' => $commission,
             'faction' => $validated['faction'],
             'education' => $validated['education'],
             'email' => $validated['email'],
@@ -118,12 +127,17 @@ class MemberController extends Controller
             $photoPath = 'uploads/members/' . $fileName;
         }
 
+        $position = $validated['position'] ?? null;
+        $commission = Member::isLeadershipPosition($position)
+            ? null
+            : ($validated['commission'] ?? null);
+
         $member->update([
             'name' => $validated['name'],
             'party' => $validated['party'],
             'electoral_district' => $validated['electoral_district'],
-            'position' => $validated['position'],
-            'commission' => $validated['commission'] ?? null,
+            'position' => $position,
+            'commission' => $commission,
             'faction' => $validated['faction'],
             'education' => $validated['education'],
             'email' => $validated['email'],

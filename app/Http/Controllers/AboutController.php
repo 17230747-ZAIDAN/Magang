@@ -17,7 +17,7 @@ class AboutController extends Controller
 
         $institutionalStats = [
             ['icon' => 'fas fa-users', 'value' => '50', 'label' => 'Anggota DPRD', 'color' => 'var(--primary)'],
-            ['icon' => 'fas fa-layer-group', 'value' => '6', 'label' => 'Fraksi Dewan', 'color' => 'var(--accent)'],
+            ['icon' => 'fas fa-layer-group', 'value' => '8', 'label' => 'Fraksi Dewan', 'color' => 'var(--accent)'],
             ['icon' => 'fas fa-sitemap', 'value' => '4', 'label' => 'Komisi Bidang', 'color' => '#2c7a4b'],
             ['icon' => 'fas fa-map-marked-alt', 'value' => '7', 'label' => 'Kecamatan Diwakili', 'color' => '#7b3fa0'],
         ];
@@ -41,10 +41,10 @@ class AboutController extends Controller
         ];
 
         $leaders = [
-            ['jabatan' => 'Ketua DPRD', 'nama' => 'H. Rudi Hartono, S.H., M.H.', 'fraksi' => 'PDI Perjuangan', 'icon' => 'fas fa-user-tie'],
-            ['jabatan' => 'Wakil Ketua I', 'nama' => 'Dra. Siti Rahmawati, M.Si.', 'fraksi' => 'Golkar', 'icon' => 'fas fa-user-tie'],
-            ['jabatan' => 'Wakil Ketua II', 'nama' => 'Ir. Budi Santoso, M.T.', 'fraksi' => 'PKS', 'icon' => 'fas fa-user-tie'],
-            ['jabatan' => 'Wakil Ketua III', 'nama' => 'Drs. Ahmad Fauzi, M.M.', 'fraksi' => 'Gerindra', 'icon' => 'fas fa-user-tie'],
+            ['jabatan' => 'Ketua DPRD', 'nama' => 'H. Abdul Rasyid, S.Ag., M.A.P', 'fraksi' => 'Golkar', 'icon' => 'fas fa-user-tie'],
+            ['jabatan' => 'Wakil Ketua DPRD', 'nama' => 'Dr. H. Mustopa, M.A.', 'fraksi' => 'PKS', 'icon' => 'fas fa-user-tie'],
+            ['jabatan' => 'Wakil Ketua DPRD', 'nama' => 'Wanto Sugito, S.Sos.I., M.Sos', 'fraksi' => 'PDI-P', 'icon' => 'fas fa-user-tie'],
+            ['jabatan' => 'Wakil Ketua DPRD', 'nama' => 'Maria Teresa Suhardja, B.Sc', 'fraksi' => 'Gerindra', 'icon' => 'fas fa-user-tie'],
         ];
 
         return view('v_tentang.profil', compact(
@@ -62,46 +62,48 @@ class AboutController extends Controller
     public function alatKelengkapan()
     {
         $factions = [
-            ['nama' => 'Fraksi PDI Perjuangan', 'partai' => 'PDI Perjuangan', 'partyKey' => 'PDI Perjuangan', 'kursi' => 12, 'bg' => '#B91C1C', 'text' => '#991B1B', 'icon' => 'fas fa-users'],
-            ['nama' => 'Fraksi Golkar', 'partai' => 'Partai Golongan Karya', 'partyKey' => 'Golkar', 'kursi' => 9, 'bg' => '#CA8A04', 'text' => '#854D0E', 'icon' => 'fas fa-users'],
-            ['nama' => 'Fraksi PKS', 'partai' => 'Partai Keadilan Sejahtera', 'partyKey' => 'PKS', 'kursi' => 8, 'bg' => '#166534', 'text' => '#166534', 'icon' => 'fas fa-users'],
-            ['nama' => 'Fraksi Gerindra–Hanura', 'partai' => 'Gerindra & Hanura', 'partyKey' => 'Gerindra', 'kursi' => 8, 'bg' => '#7F1D1D', 'text' => '#7F1D1D', 'icon' => 'fas fa-users'],
-            ['nama' => 'Fraksi PKB–PPP', 'partai' => 'PKB & PPP', 'partyKey' => 'PKB', 'kursi' => 7, 'bg' => '#14532D', 'text' => '#14532D', 'icon' => 'fas fa-users'],
-            ['nama' => 'Fraksi NasDem–Demokrat', 'partai' => 'NasDem & Demokrat', 'partyKey' => 'Nasdem', 'kursi' => 6, 'bg' => '#1E40AF', 'text' => '#1E40AF', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi Golkar', 'partai' => 'Partai Golongan Karya', 'factionKey' => 'Fraksi Golkar', 'kursi' => 11, 'bg' => '#CA8A04', 'text' => '#854D0E', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi PKS', 'partai' => 'Partai Keadilan Sejahtera', 'factionKey' => 'Fraksi PKS', 'kursi' => 9, 'bg' => '#C2410C', 'text' => '#9A3412', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi PDI-P', 'partai' => 'PDI Perjuangan', 'factionKey' => 'Fraksi PDI-P', 'kursi' => 7, 'bg' => '#B91C1C', 'text' => '#991B1B', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi Gerindra', 'partai' => 'Partai Gerakan Indonesia Raya', 'factionKey' => 'Fraksi Gerindra', 'kursi' => 6, 'bg' => '#B45309', 'text' => '#92400E', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi PKB', 'partai' => 'Partai Kebangkitan Bangsa', 'factionKey' => 'Fraksi PKB', 'kursi' => 5, 'bg' => '#166534', 'text' => '#166534', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi PSI', 'partai' => 'Partai Solidaritas Indonesia', 'factionKey' => 'Fraksi PSI', 'kursi' => 4, 'bg' => '#DC2626', 'text' => '#991B1B', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi Demokrat', 'partai' => 'Partai Demokrat', 'factionKey' => 'Fraksi Demokrat', 'kursi' => 4, 'bg' => '#1E40AF', 'text' => '#1E40AF', 'icon' => 'fas fa-users'],
+            ['nama' => 'Fraksi PPN', 'partai' => 'PAN, PPP & Partai NasDem', 'factionKey' => 'Fraksi PPN', 'kursi' => 4, 'bg' => '#0F766E', 'text' => '#115E59', 'icon' => 'fas fa-users'],
         ];
 
         $commissions = [
             [
                 'nama' => 'Komisi I',
-                'bidang' => 'Pemerintahan, Hukum & HAM',
+                'bidang' => 'Bidang Pemerintahan dan Hukum',
                 'icon' => 'fas fa-landmark',
                 'warna' => '#0B3C6F',
                 'mitra' => 'Bagian Hukum, Dinas Kependudukan dan Pencatatan Sipil, Satpol PP, Bakesbangpol, Bagian Organisasi',
-                'tugas' => ['Membahas Raperda bidang pemerintahan', 'Mengawasi penegakan peraturan daerah', 'Memantau pelayanan administrasi kependudukan'],
+                'tugas' => ['Membahas Raperda bidang pemerintahan & hukum', 'Mengawasi penegakan peraturan daerah', 'Memantau pelayanan administrasi kependudukan'],
             ],
             [
                 'nama' => 'Komisi II',
-                'bidang' => 'Perekonomian & Keuangan',
-                'icon' => 'fas fa-chart-line',
+                'bidang' => 'Bidang Kesejahteraan Rakyat',
+                'icon' => 'fas fa-heartbeat',
                 'warna' => '#8A6D0B',
-                'mitra' => 'BPKAD, BPPRD, Dinas Perindag, Dinas Koperasi & UKM, Dinas Pertanian',
-                'tugas' => ['Membahas dan menyetujui RAPBD', 'Mengawasi pengelolaan keuangan daerah', 'Mendorong iklim investasi dan ekonomi daerah'],
+                'mitra' => 'Dinas Kesehatan, Dinas Pendidikan, Dinas Sosial, Dinas Ketenagakerjaan, Dinas Pemuda & Olahraga',
+                'tugas' => ['Mengawasi program kesehatan dan pendidikan', 'Memantau perlindungan sosial warga', 'Membahas Perda bidang kesejahteraan rakyat'],
             ],
             [
                 'nama' => 'Komisi III',
-                'bidang' => 'Pembangunan & Infrastruktur',
-                'icon' => 'fas fa-hard-hat',
+                'bidang' => 'Bidang Perekonomian dan Keuangan',
+                'icon' => 'fas fa-chart-line',
                 'warna' => '#1E6B43',
-                'mitra' => 'Dinas PUPR, Dinas Perumahan, Dinas LH, Dinas Perhubungan',
-                'tugas' => ['Mengawasi proyek pembangunan infrastruktur', 'Membahas Perda penataan ruang', 'Memantau kualitas lingkungan hidup'],
+                'mitra' => 'BPKAD, Bapenda, Dinas Perindag, Dinas Koperasi & UKM, Dinas Ketahanan Pangan',
+                'tugas' => ['Membahas dan menyetujui RAPBD', 'Mengawasi pengelolaan keuangan & pendapatan daerah', 'Mendorong iklim investasi dan UMKM daerah'],
             ],
             [
                 'nama' => 'Komisi IV',
-                'bidang' => 'Kesejahteraan Masyarakat',
-                'icon' => 'fas fa-heartbeat',
+                'bidang' => 'Bidang Pembangunan',
+                'icon' => 'fas fa-hard-hat',
                 'warna' => '#6D28D9',
-                'mitra' => 'Dinas Kesehatan, Dinas Pendidikan, Dinas Sosial, Dinas Ketenagakerjaan',
-                'tugas' => ['Mengawasi program kesehatan dan pendidikan', 'Memantau perlindungan sosial warga', 'Membahas Perda bidang ketenagakerjaan'],
+                'mitra' => 'Dinas PUPR, Dinas Perkimta, Dinas Lingkungan Hidup, Dinas Perhubungan, Diskominfo',
+                'tugas' => ['Mengawasi proyek pembangunan infrastruktur', 'Membahas Perda penataan ruang', 'Memantau kualitas lingkungan hidup & transportasi'],
             ],
         ];
 
@@ -175,7 +177,7 @@ class AboutController extends Controller
             [
                 'tahun' => '2024',
                 'judul' => 'DPRD Periode IV (2024–2029)',
-                'deskripsi' => 'Hasil Pemilu Legislatif 2024, DPRD kini diisi 50 anggota dari 9 partai politik dalam 6 fraksi. Fokus pada digitalisasi layanan publik dan penguatan ekonomi daerah.',
+                'deskripsi' => 'Hasil Pemilu Legislatif 2024, DPRD kini diisi 50 anggota dari 10 partai politik dalam 8 fraksi. Fokus pada digitalisasi layanan publik dan penguatan ekonomi daerah.',
                 'sisi' => 'right',
             ],
         ];
@@ -184,7 +186,7 @@ class AboutController extends Controller
             ['masa' => '2009–2014', 'nama' => 'H. M. Norodom Sukarno, S.H.', 'fraksi' => 'Golkar', 'periode' => 'Periode I'],
             ['masa' => '2014–2019', 'nama' => 'Hj. Martina Budiani, S.E., M.M.', 'fraksi' => 'PDI Perjuangan', 'periode' => 'Periode II'],
             ['masa' => '2019–2024', 'nama' => 'Ir. Suparman Hadi, M.T.', 'fraksi' => 'PKS', 'periode' => 'Periode III'],
-            ['masa' => '2024–2029', 'nama' => 'H. Rudi Hartono, S.H., M.H.', 'fraksi' => 'PDI Perjuangan', 'periode' => 'Periode IV'],
+            ['masa' => '2024–2029', 'nama' => 'H. Abdul Rasyid, S.Ag., M.A.P', 'fraksi' => 'Golkar', 'periode' => 'Periode IV'],
         ];
 
         $legalBases = [

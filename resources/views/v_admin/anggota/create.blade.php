@@ -46,11 +46,12 @@
                 <div class="form-group">
                     <label class="form-label" for="commission">Komisi</label>
                     <select id="commission" name="commission" class="form-control">
-                        <option value="">— Pilih Komisi —</option>
+                        <option value="">— Tanpa Komisi (Khusus Ketua &amp; Wakil Ketua) —</option>
                         @foreach($commissions as $com)
                         <option value="{{ $com }}" {{ old('commission') == $com ? 'selected' : '' }}>{{ $com }}</option>
                         @endforeach
                     </select>
+                    <div class="form-text">Ketua dan Wakil Ketua DPRD tidak memiliki komisi.</div>
                 </div>
             </div>
 

@@ -100,6 +100,34 @@ class Member extends Model
     }
 
     /**
+     * Scope untuk mengurutkan dari Ketua -> Wakil Ketua (I, II, III) -> Anggota, lalu nama A-Z.
+     */
+    public function scopeOrderedByHierarchy($query)
+    {
+        return $query->orderByRaw("
+            CASE
+                WHEN LOWER(TRIM(COALESCE(position, ''))) IN ('ketua', 'ketua dprd') THEN 1
+                WHEN LOWER(TRIM(COALESCE(position, ''))) LIKE 'wakil ketua iii%' THEN 4
+                WHEN LOWER(TRIM(COALESCE(position, ''))) LIKE 'wakil ketua ii%' THEN 3
+                WHEN LOWER(TRIM(COALESCE(position, ''))) LIKE 'wakil ketua i%' THEN 2
+                WHEN LOWER(TRIM(COALESCE(position, ''))) LIKE 'wakil ketua%' THEN 5
+                ELSE 6
+            END ASC
+        ")->orderBy('name', 'asc');
+    }
+
+    /**
+     * Check if member holds a DPRD leadership position (Ketua / Wakil Ketua).
+     */
+    public static function isLeadershipPosition(?string $position): bool
+    {
+        $normalized = strtolower(trim((string) $position));
+
+        return in_array($normalized, ['ketua', 'ketua dprd', 'wakil ketua', 'wakil ketua dprd'], true)
+            || str_starts_with($normalized, 'wakil ketua');
+    }
+
+    /**
      * Get full position title
      */
     public function getFullPositionAttribute()

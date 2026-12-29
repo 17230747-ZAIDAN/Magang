@@ -1,6 +1,6 @@
 @extends('v_layouts.app')
 
-@section('title', $member->name . ' - Anggota DPR RI')
+@section('title', $member->name . ' - Anggota DPRD Kota Tangerang Selatan')
 @section('meta_description', 'Profil ' . $member->name . ', anggota DPRD dari ' . ($member->electoral_district ?? 'Kota Tangerang Selatan'))
 
 @section('content')
@@ -11,7 +11,7 @@
         <nav style="font-size: 0.875rem;">
             <a href="{{ route('beranda') }}" style="color: var(--text-muted);">Beranda</a>
             <span style="margin: 0 0.5rem; color: var(--text-light);">/</span>
-            <a href="{{ route('anggota.index') }}" style="color: var(--text-muted);">Anggota DPR RI</a>
+            <a href="{{ route('anggota.index') }}" style="color: var(--text-muted);">Anggota DPRD Tangsel</a>
             <span style="margin: 0 0.5rem; color: var(--text-light);">/</span>
             <span style="color: var(--text);">{{ $member->name }}</span>
         </nav>
@@ -66,6 +66,13 @@
                                             <i class="fas fa-layer-group" style="width: 20px;"></i> Komisi
                                         </div>
                                         <div style="font-weight: 600;">{{ $member->commission }}</div>
+                                    </div>
+                                    @elseif(\App\Models\Member::isLeadershipPosition($member->position))
+                                    <div style="display: flex; gap: 1rem;">
+                                        <div style="color: var(--text-muted); min-width: 140px;">
+                                            <i class="fas fa-layer-group" style="width: 20px;"></i> Komisi
+                                        </div>
+                                        <div style="font-weight: 600; color: var(--text-muted);">Non-Komisi (Unsur Pimpinan DPRD)</div>
                                     </div>
                                     @endif
                                     

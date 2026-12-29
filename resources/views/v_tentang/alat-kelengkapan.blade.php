@@ -30,9 +30,9 @@
     <div class="container">
         <div class="text-center mb-6">
             <h2>Fraksi DPRD</h2>
-            <p class="text-muted">Periode 2024–2029 &middot; Total 50 kursi dari 9 partai politik tergabung dalam 6 fraksi</p>
+            <p class="text-muted">Periode 2024–2029 &middot; Total 50 kursi dari 10 partai politik tergabung dalam 8 fraksi</p>
         </div>
-        <div class="grid grid-cols-3">
+        <div class="grid grid-cols-4">
             @foreach($factions as $faction)
             <div class="card">
                 <div class="card-body">
@@ -54,7 +54,7 @@
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: .5rem;">
                         <span class="text-muted" style="font-size: .78rem;">{{ round($faction['kursi']/50*100) }}% dari total kursi</span>
-                        <a href="{{ route('anggota.index', ['party' => $faction['partyKey']]) }}" style="font-size: .8rem; font-weight: 600;">
+                        <a href="{{ route('anggota.index', ['faction' => $faction['factionKey']]) }}" style="font-size: .8rem; font-weight: 600;">
                             Lihat Anggota <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>

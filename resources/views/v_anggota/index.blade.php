@@ -1,15 +1,15 @@
 @extends('v_layouts.app')
 
-@section('title', 'Anggota DPR RI')
-@section('meta_description', 'Daftar lengkap anggota Dewan Perwakilan Rakyat Republik Indonesia')
+@section('title', 'Anggota DPRD Kota Tangerang Selatan')
+@section('meta_description', 'Daftar lengkap anggota DPRD Kota Tangerang Selatan periode 2024–2029')
 
 @section('content')
 
 <!-- Page Header -->
 <section style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); padding: 4rem 0; color: white;">
     <div class="container">
-        <h1 style="color: white; margin-bottom: 0.5rem;">Anggota DPR RI</h1>
-        <p style="color: rgba(255,255,255,0.9); font-size: 1.125rem;">Temukan wakil rakyat dari daerah Anda</p>
+        <h1 style="color: white; margin-bottom: 0.5rem;">Anggota DPRD Kota Tangerang Selatan</h1>
+        <p style="color: rgba(255,255,255,0.9); font-size: 1.125rem;">Susunan Unsur Pimpinan dan Anggota DPRD Periode 2024–2029</p>
     </div>
 </section>
 
@@ -35,6 +35,17 @@
                     </select>
                 </div>
                 
+                <!-- Faction Filter -->
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Fraksi</label>
+                    <select name="faction" style="width: 100%; padding: 0.625rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem;">
+                        <option value="">Semua Fraksi</option>
+                        @foreach($factions as $faction)
+                        <option value="{{ $faction }}" {{ request('faction') == $faction ? 'selected' : '' }}>{{ $faction }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <!-- Dapil Filter -->
                 <div>
                     <label style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Dapil</label>
@@ -116,8 +127,13 @@
                             @if($member->position)
                             <div><i class="fas fa-briefcase" style="width: 20px; text-align: center;"></i> {{ $member->position }}</div>
                             @endif
+                            @if($member->faction)
+                            <div><i class="fas fa-users" style="width: 20px; text-align: center;"></i> {{ $member->faction }}</div>
+                            @endif
                             @if($member->commission)
                             <div><i class="fas fa-layer-group" style="width: 20px; text-align: center;"></i> {{ $member->commission }}</div>
+                            @elseif(\App\Models\Member::isLeadershipPosition($member->position))
+                            <div><i class="fas fa-layer-group" style="width: 20px; text-align: center;"></i> Unsur Pimpinan (Non-Komisi)</div>
                             @endif
                             @if($member->electoral_district)
                             <div><i class="fas fa-map-marker-alt" style="width: 20px; text-align: center;"></i> {{ $member->electoral_district }}</div>

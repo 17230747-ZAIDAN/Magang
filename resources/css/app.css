@@ -1575,6 +1575,60 @@ textarea:focus-visible {
   border-radius: 999px;
 }
 
+/* Pagination */
+.pagination-nav {
+  display: flex;
+  justify-content: center;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  gap: 0.45rem;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination li a,
+.pagination li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pagination li a:hover {
+  background: var(--bg-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pagination li.active span {
+  background: var(--primary);
+  color: var(--text-white);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.pagination li.disabled span {
+  color: var(--text-light);
+  background: var(--bg-soft);
+  cursor: not-allowed;
+}
+
 /* Organization Chart (Sekretariat DPRD) */
 .org-chart {
   max-width: 1140px;
